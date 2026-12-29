@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es-CR"><head><meta charset="utf-8">
+<title>Costa Rica se camina</title>
+<meta name="claude:search" content="Mapa de Costa Rica con recorridos 3D ilustrados de patrimonio histórico. Se busca por nombre, época o tema, o tocando una provincia en el mapa, y los modelos aparecen en una galería. Catálogo digital, museo virtual, atlas escolar de patrimonio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Recorridos 3D ilustrados por el patrimonio histórico de Costa Rica. Buscá por nombre, época o provincia y entrá a caminar.">
+<meta property="og:title" content="Costa Rica se camina"><meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="modelos/correos/figura.png">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css"><link rel="stylesheet" href="sitio.css">
+</head><body>
+<header id="inicio">
+ <div id="panel">
+  <h1>Costa Rica se camina</h1>
+  <p>Recorridos 3D ilustrados por lugares con historia. Buscá uno o tocá una provincia en el mapa.</p>
+  <form id="busca" role="search">
+   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg>
+   <input id="q" type="search" autocomplete="off" placeholder="Nombre, época, provincia o tema" aria-label="Buscar un recorrido">
+   <ul id="sale" aria-live="polite"></ul>
+  </form>
+ </div>
+ <div id="mapa" role="region" aria-label="Mapa de Costa Rica por provincias"></div>
+ <button id="todo" hidden>Ver todo el país</button>
+ <section id="ubicar" hidden><h2>Ubicar un modelo nuevo</h2><p>Acercá el mapa y tocá el punto exacto. Copiá estas líneas en <b>modelos.json</b>.</p><pre></pre><button class="ir">Copiar</button></section>
+</header>
+<main id="galeria" tabindex="-1">
+ <h2 id="tit">Todos los recorridos</h2>
+ <div id="provs" role="group" aria-label="Filtrar por provincia"></div>
+ <div id="lista"></div>
+ <div id="vacio" hidden></div>
+</main>
+<footer><div><p>Investigación y modelos de Jimena Murillo Murillo, historiadora y educadora.</p><p>Límites de provincias: Natural Earth. Calles: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p></div></footer>
+<script src="lib/leaflet/leaflet.js"></script><script src="sitio.js"></script>
+</body></html>

@@ -1,0 +1,20 @@
+{
+  "modelos": [
+    {
+      "id": "correos",
+      "titulo": "Edificio de Correos y Telégrafos",
+      "lugar": "Calle 2, entre avenidas 1 y 3",
+      "provincia": "San José",
+      "canton": "San José",
+      "lat": 9.93539,
+      "lng": -84.07997,
+      "epoca": "1914–1917",
+      "tipo": "Edificio público",
+      "resumen": "Caminá por la plazuela y buscá siete pistas sobre cómo viajaba una noticia en 1917.",
+      "temas": ["correo", "telégrafo", "comunicaciones", "Luis Llach", "Juan Rafael Mora", "monumento", "arquitectura", "siglo XX"],
+      "imagen": "modelos/correos/portada.jpg",
+      "figura": "modelos/correos/figura.png",
+      "enlace": "modelos/correos/index.html"
+    }
+  ]
+}
