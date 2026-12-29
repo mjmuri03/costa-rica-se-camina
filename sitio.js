@@ -6,7 +6,7 @@ const COLOR={'san-jose':'#eeb56a',alajuela:'#bfd488',cartago:'#e5a48c',heredia:'
 const TINTA='#2b2118',quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const baja=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
 let M,P,V;
-try{[M,P,V]=await Promise.all([baja('modelos.json'),baja('mapa/provincias.json'),baja('mapa/vecinos.json')])}
+try{[M,P,V]=await Promise.all([baja('modelos.json'),baja('provincias.json'),baja('vecinos.json')])}
 catch(e){console.error(e);$('#vacio').hidden=false;$('#vacio').textContent='No se pudo leer la lista de recorridos. Revisá que modelos.json esté bien escrito y recargá la página.';return}
 const provs=P.features.map(f=>f.properties);
 const mods=M.modelos.map(m=>({...m,prov:clave(m.provincia),texto:plano([m.titulo,m.lugar,m.canton,m.provincia,m.epoca,m.tipo,m.resumen,...(m.temas||[])].join(' '))}));

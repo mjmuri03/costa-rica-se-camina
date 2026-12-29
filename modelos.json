@@ -12,9 +12,9 @@
       "tipo": "Edificio público",
       "resumen": "Caminá por la plazuela y buscá siete pistas sobre cómo viajaba una noticia en 1917.",
       "temas": ["correo", "telégrafo", "comunicaciones", "Luis Llach", "Juan Rafael Mora", "monumento", "arquitectura", "siglo XX"],
-      "imagen": "modelos/correos/portada.jpg",
-      "figura": "modelos/correos/figura.png",
-      "enlace": "modelos/correos/index.html"
+      "imagen": "correos-portada.jpg",
+      "figura": "correos-figura.png",
+      "enlace": "correos.html"
     }
   ]
 }

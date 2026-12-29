@@ -1,8 +1,8 @@
-@font-face{font-family:"Josefin Sans";font-weight:400;font-display:swap;src:url(fuentes/josefin-400.woff2) format("woff2")}
-@font-face{font-family:"Josefin Sans";font-weight:600;font-display:swap;src:url(fuentes/josefin-600.woff2) format("woff2")}
-@font-face{font-family:"Josefin Sans";font-weight:700;font-display:swap;src:url(fuentes/josefin-700.woff2) format("woff2")}
-@font-face{font-family:Karla;font-weight:400;font-display:swap;src:url(fuentes/karla-400.woff2) format("woff2")}
-@font-face{font-family:Karla;font-weight:600;font-display:swap;src:url(fuentes/karla-600.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:400;font-display:swap;src:url(josefin-400.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:600;font-display:swap;src:url(josefin-600.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:700;font-display:swap;src:url(josefin-700.woff2) format("woff2")}
+@font-face{font-family:Karla;font-weight:400;font-display:swap;src:url(karla-400.woff2) format("woff2")}
+@font-face{font-family:Karla;font-weight:600;font-display:swap;src:url(karla-600.woff2) format("woff2")}
 /* Colores: mar, tinta, azul de ventana, crema de cornisa, ocre de muro */
 :root{color-scheme:light;--mar:#9fcfe2;--tinta:#2b2118;--azul:#1d4763;--azul2:#2f6590;--crema:#fbf0d2;--ocre:#d9973f}
 *{box-sizing:border-box;min-width:0}
