@@ -1,33 +1,162 @@
 <!DOCTYPE html>
-<html lang="es-CR"><head><meta charset="utf-8">
-<title>Costa Rica se camina</title>
-<meta name="claude:search" content="Mapa de Costa Rica con recorridos 3D ilustrados de patrimonio histórico. Se busca por nombre, época o tema, o tocando una provincia en el mapa, y los modelos aparecen en una galería. Catálogo digital, museo virtual, atlas escolar de patrimonio.">
+<html lang="es"><head><meta charset="utf-8">
+<title>Correos ilustrado</title>
+<meta name="claude:search" content="Recorrido 3D ilustrado en primera persona por el Edificio de Correos y Telégrafos de San José, Costa Rica, con la plaza y el monumento a Juan Rafael Mora. Se camina con teclado, mouse o dedo y se abren siete pistas con foto, pregunta y fuente. Visita virtual, museo, patrimonio, dibujo, juego de exploración para colegio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Recorridos 3D ilustrados por el patrimonio histórico de Costa Rica. Buscá por nombre, época o provincia y entrá a caminar.">
-<meta property="og:title" content="Costa Rica se camina"><meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="modelos/correos/figura.png">
-<link rel="stylesheet" href="lib/leaflet/leaflet.css"><link rel="stylesheet" href="sitio.css">
-</head><body>
-<header id="inicio">
- <div id="panel">
-  <h1>Costa Rica se camina</h1>
-  <p>Recorridos 3D ilustrados por lugares con historia. Buscá uno o tocá una provincia en el mapa.</p>
-  <form id="busca" role="search">
-   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg>
-   <input id="q" type="search" autocomplete="off" placeholder="Nombre, época, provincia o tema" aria-label="Buscar un recorrido">
-   <ul id="sale" aria-live="polite"></ul>
-  </form>
- </div>
- <div id="mapa" role="region" aria-label="Mapa de Costa Rica por provincias"></div>
- <button id="todo" hidden>Ver todo el país</button>
- <section id="ubicar" hidden><h2>Ubicar un modelo nuevo</h2><p>Acercá el mapa y tocá el punto exacto. Copiá estas líneas en <b>modelos.json</b>.</p><pre></pre><button class="ir">Copiar</button></section>
-</header>
-<main id="galeria" tabindex="-1">
- <h2 id="tit">Todos los recorridos</h2>
- <div id="provs" role="group" aria-label="Filtrar por provincia"></div>
- <div id="lista"></div>
- <div id="vacio" hidden></div>
-</main>
-<footer><div><p>Investigación y modelos de Jimena Murillo Murillo, historiadora y educadora.</p><p>Límites de provincias: Natural Earth. Calles: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p></div></footer>
-<script src="lib/leaflet/leaflet.js"></script><script src="sitio.js"></script>
-</body></html>
+<link rel="icon" type="image/png" href="figura.png">
+<style>
+@font-face{font-family:"Josefin Sans";font-weight:400;font-display:swap;src:url(../../fuentes/josefin-400.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:600;font-display:swap;src:url(../../fuentes/josefin-600.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:700;font-display:swap;src:url(../../fuentes/josefin-700.woff2) format("woff2")}
+@font-face{font-family:"Karla";font-weight:400;font-display:swap;src:url(../../fuentes/karla-400.woff2) format("woff2")}
+@font-face{font-family:"Karla";font-weight:600;font-display:swap;src:url(../../fuentes/karla-600.woff2) format("woff2")}
+:root{color-scheme:light;--papel:#f6ecd6;--tinta:#2b2118;--ocre:#a8793a;--azul:#1f4f8f;--linea:#d9c6a0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#9fcfe2;color:var(--tinta);font:16px/1.5 Karla,system-ui,sans-serif;overscroll-behavior:none}
+h1,h2,button{font-family:"Josefin Sans",Futura,sans-serif}
+button{cursor:pointer;color:inherit;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--azul)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#vista{position:fixed;inset:0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#vista.gira{cursor:grabbing}canvas{display:block}
+</style></head><body class="antes">
+<div id="vista" tabindex="0" aria-label="Escena 3D del Edificio de Correos. Usá las flechas para caminar y girar."></div>
+
+<style>
+#entrada{position:fixed;inset:0;display:grid;place-items:end start;padding:clamp(16px,5vw,64px);background:linear-gradient(200deg,rgba(43,33,24,.12),rgba(43,33,24,.86));color:#fff;z-index:5;transition:opacity .6s}
+#entrada.fuera{opacity:0;pointer-events:none}
+#entrada div{max-width:600px}
+#entrada h1{font-size:clamp(38px,7vw,68px);line-height:1;font-weight:700;margin:0 0 14px;text-wrap:balance}
+#entrada p{font-size:18px;margin:0 0 20px;max-width:46ch}
+#entrar{background:var(--papel);color:var(--tinta);font-size:20px;font-weight:600;padding:15px 28px 11px;min-height:52px;border-radius:4px}
+#entrar:disabled{background:rgba(246,236,214,.28);color:#fff;cursor:default}
+#entrada small{display:block;margin-top:18px;font-size:14px;opacity:.9}
+</style>
+<section id="entrada"><div>
+<h1>¿Cómo viajaba una noticia en 1917?</h1>
+<p>Caminá por la plaza y buscá siete señales en la fachada de Correos y Telégrafos de San José. Cada una guarda una pista.</p>
+<button id="entrar" disabled>Dibujando el edificio</button>
+<small>Ilustración con medidas tomadas de fotos y videos del 23 de noviembre de 2026. El costado derecho, los árboles y la ciudad del fondo son interpretación.</small>
+</div></section>
+
+<style>
+#arriba{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:2}
+#arriba>*{pointer-events:auto}
+#pistas{background:var(--papel);border-radius:4px;padding:9px 14px 6px;font:600 17px "Josefin Sans",sans-serif;min-height:44px;display:flex;align-items:center;gap:10px}
+#pistas span{display:flex;gap:4px}#pistas i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ocre)}#pistas i.si{background:var(--ocre)}#pistas em,#guia{white-space:nowrap}@media(max-width:480px){#pistas{padding-inline:10px;gap:8px;font-size:15px}#pistas i{width:9px;height:9px}#pistas span{display:none}#arriba .b{padding-inline:11px;font-size:15px}}
+a.b{text-decoration:none;font-family:"Josefin Sans",sans-serif;line-height:1.6}.b{background:var(--tinta);color:var(--papel);border-radius:4px;padding:11px 15px 7px;min-height:44px;font-size:16px;font-weight:600}
+.fila{display:flex;gap:8px}
+.punto{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center;will-change:transform;z-index:1}
+.punto::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--papel);border:5px solid var(--azul);box-shadow:0 1px 6px rgba(0,0,0,.45)}
+body.antes :is(.punto,#palanca){display:none}.punto.si::before{border-color:var(--ocre)}
+.punto b{position:absolute;top:40px;white-space:nowrap;background:var(--tinta);color:var(--papel);font-size:14px;font-weight:600;padding:5px 8px 2px;border-radius:3px;opacity:0;transition:opacity .15s;pointer-events:none}
+.punto:hover b,.punto:focus-visible b,.punto.cerca b{opacity:1}
+</style>
+<div id="arriba"><div id="pistas" aria-live="polite"><span></span><em style="font-style:normal"></em></div><div class="fila"><a class="b" href="../../index.html#san-jose">Mapa</a><button class="b" id="guia">Recorrido guiado</button><button class="b" id="ayuda" aria-label="Cómo moverse">?</button></div></div>
+
+<style>
+#ficha{position:fixed;right:12px;bottom:12px;width:min(390px,calc(100vw - 24px));max-height:calc(100% - 84px);overflow:auto;background:var(--papel);border-radius:4px;box-shadow:0 10px 40px rgba(20,12,4,.4);z-index:4;transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+#ficha.abre{transform:none;visibility:visible}
+#ficha img{display:block;width:100%;object-position:50% var(--oy,50%);max-height:min(230px,30vh);object-fit:cover}
+#ficha .t{padding:18px 20px 0}
+#ficha h2{font-size:27px;line-height:1.05;margin:0 0 8px;font-weight:700}
+#ficha p{margin:0 0 12px}
+#ficha .preg{font:600 19px/1.25 "Josefin Sans",sans-serif;color:var(--azul);border-top:1px solid var(--linea);padding-top:14px}
+#ficha .fte{font-size:14px;line-height:1.4;color:#6a5638}
+#ficha .fila{justify-content:space-between;position:sticky;bottom:0;background:var(--papel);padding:10px 0 16px}
+@media(max-width:620px){#ficha{right:0;left:0;bottom:0;width:100%;max-height:62%;border-radius:10px 10px 0 0}#ficha img{max-height:20vh}#ficha h2{font-size:23px}}
+#palanca{position:fixed;left:18px;bottom:22px;width:118px;height:118px;border-radius:50%;background:rgba(246,236,214,.28);border:2px solid rgba(246,236,214,.75);touch-action:none;z-index:3;display:none}
+#palanca i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:var(--papel)}
+@media(pointer:coarse){#palanca{display:block}}
+#aviso{position:fixed;left:16px;right:16px;width:fit-content;margin-inline:auto;bottom:26px;background:var(--tinta);color:var(--papel);padding:10px 16px;border-radius:4px;font-size:15px;max-width:calc(100vw - 32px);text-align:center;z-index:3;opacity:0;transition:opacity .4s;pointer-events:none}#aviso.ve{opacity:1}
+@media(pointer:coarse){#aviso{bottom:156px}}
+</style>
+<div id="palanca" aria-hidden="true"><i></i></div>
+<aside id="ficha" aria-live="polite"><img alt=""><div class="t"><h2></h2><p class="txt"></p><p class="preg"></p><p class="fte"></p><div class="fila"><button class="b" id="cerrar">Seguir caminando</button><button class="b" id="sig" style="background:var(--azul);color:#fff">Siguiente pista</button></div></div></aside>
+<div id="aviso" role="status"></div>
+
+<script type="importmap">{"imports":{"three":"../../lib/three/three.module.min.js","three/addons/":"../../lib/three/addons/"}}</script>
+<script type="module">
+const $=s=>document.querySelector(s);
+// Obstáculos: [x mínimo, x máximo, z mínimo, z máximo]
+const CAJAS=[[-34.5,34.5,-40,3.2],[-27.4,-5.7,-40,4.9],[5.7,27.4,-40,4.9],[-5.8,5.8,-40,4],[11.4,17.1,10.5,11.4],[-17.1,-11.4,10.5,11.4]];
+const REDONDOS=[[7.6,8.4,.45],[18.5,8,.45],[25.4,8.6,.45],[9,26,.45],[28.6,4.9,.4],[30.15,4.9,.4],[31.7,4.9,.4],[33.25,4.9,.4]].flatMap(([x,z,r])=>[[x,z,r],[-x,z,r]]);
+const CESPED=[[9.7,12.2],[24.3,11.2],[26.4,15],[24.3,22.3],[12.9,23.9],[9.1,18]];
+const suelo=()=>.05;
+const libre=(x,z)=>{if(Math.abs(x)>40.5||z>29.5||z<-21)return false;for(const[a,b,c,d]of CAJAS)if(x>a&&x<b&&z>c&&z<d)return false;for(const[a,b,q]of REDONDOS)if((x-a)**2+(z-b)**2<q*q)return false;if((x/5)**2+((z-17)/4.1)**2<1)return false;
+ const u=Math.abs(x);let d=false;for(let i=0,j=5;i<6;j=i++){const[a,b]=CESPED[i],[c,e]=CESPED[j];if((b>z)!==(e>z)&&u<(c-a)*(z-b)/(e-b)+a)d=!d}return!d};
+// p: dónde está el detalle, v: desde dónde se mira. Metros aproximados.
+const PISTAS=[
+{id:'portal',n:'Las tres puertas',p:[0,2.7,1.1],v:[.8,9.6],t:'Es la entrada principal del edificio. El acuerdo de construcción es del 24 de abril de 1914 y la obra terminó en 1917. La hizo The English Construction Co. con diseño del arquitecto catalán Luis Llach.',q:'¿Por qué un país pequeño levantaría un edificio tan grande solo para enviar mensajes?',f:'Archivo Nacional de Costa Rica, fondo Dirección General de Correos y Telégrafos.'},
+{id:'escudo',n:'El escudo de la fachada',p:[0,11.5,1.9],v:[-1.4,12],t:'Dos figuras con alas acompañan el escudo nacional. En la cinta se lee «República de Costa Rica» y, en el arco, «Correos y Telégrafos».',q:'¿Qué te dice el escudo sobre quién controlaba el envío de los mensajes?',f:'Observación directa de la fachada.'},
+{id:'azul',n:'El Escudo Azul',p:[-5.02,2.7,1],v:[-4.7,6.4],t:'Esta placa azul y blanca marca los bienes culturales que deben protegerse en caso de guerra. También busca apoyo ante desastres.',q:'Si hubiera que salvar un solo edificio de tu comunidad, ¿cuál elegirías y por qué?',f:'La República, «Edificio Central de Correos y Telégrafos recibe Escudo Azul de la UNESCO».'},
+{id:'mora',oy:'12%',n:'La estatua que mira a Correos',p:[0,5.2,17],v:[5.2,24],t:'En 1917 no estaba aquí: se inauguró el 1 de mayo de 1929. Mora fue presidente durante la campaña de 1856 y 1857. Mira hacia Correos. Dale la vuelta al pedestal y buscá cuatro escenas de bronce: el labrador con sus bueyes, las tropas, la ciencia y la libertad.',q:'¿Por qué se pondría a Mora justo frente a Correos?',f:'La Nación, Áncora, «¿Por qué hay un monumento a Juan Rafael Mora frente a Correos?», y observación directa.'},
+{id:'medallon',n:'El rostro con alas',p:[-31,9.1,2.3],v:[-29.8,8.4],t:'En lo alto de la torre hay un perfil con alas en la cabeza. Ese atributo suele identificar a Mercurio, el mensajero de los dioses romanos. La identificación está por confirmar en los planos o la prensa de la época.',q:'¿Qué personaje pondrías hoy en un edificio de mensajes?',f:'Interpretación a partir de la imagen. Falta fuente documental.'},
+{id:'globo',n:'El mundo con alas',p:[-31,3.86,2.2],v:[-30.9,7],t:'Sobre la ventana hay una esfera con dos alas. Una está muy gastada.',q:'¿Qué idea sobre las comunicaciones quiere transmitir?',f:'Observación directa de la fachada.'},
+{id:'placa',oy:'88%',n:'Una placa en la esquina',p:[-33.44,2.55,2.4],v:[-33.9,5.9],t:'La Academia Costarricense de la Historia la dedicó a Juan Rafael Mora en 1956, a cien años de la campaña. La parte de abajo está rayada.',q:'¿Quién debería cuidar esta placa: Correos, la municipalidad o quienes pasamos por aquí?',f:'Inscripción de la placa, 1856–1956.'}];
+const vistas=new Set();
+function pistasUI(){$('#pistas span').innerHTML=PISTAS.map(p=>`<i class="${vistas.has(p.id)?'si':''}"></i>`).join('');$('#pistas em').textContent=`${vistas.size} de ${PISTAS.length}`}
+pistasUI();
+let tAv;function avisa(t,ms=4200){const a=$('#aviso');a.textContent=t;a.classList.add('ve');clearTimeout(tAv);tAv=setTimeout(()=>a.classList.remove('ve'),ms)}
+const dedo=matchMedia('(pointer:coarse)').matches,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const comoMover=()=>avisa(dedo?'Palanca: caminar. Arrastrá la imagen: mirar.':'Flechas o W A S D: caminar. Arrastrá la imagen: mirar.',6500);
+
+(async()=>{
+let THREE,ED;
+try{[THREE,ED]=await Promise.all([import('three'),import('./edificio.js')])}catch(e){console.error(e);$('#entrar').textContent='No se pudo cargar el visor. Recargá la página.';return}
+const cont=$('#vista');let R;
+try{R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('#entrar').textContent='Este navegador no muestra 3D';return}
+cont.appendChild(R.domElement);
+const E=new THREE.Scene(),C=new THREE.PerspectiveCamera(62,1,.1,700);C.rotation.order='YXZ';E.background=new THREE.Color(0x9fcfe2);
+let q=Math.min(devicePixelRatio||1,dedo?1.6:2),sucio=true;
+const mide=()=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(q);R.setSize(w,h);C.aspect=w/h;C.fov=w<h?76:62;C.updateProjectionMatrix();sucio=true};mide();addEventListener('resize',mide);
+const bt=$('#entrar');await new Promise(f=>setTimeout(f,60));
+try{
+ E.add(ED.construye());
+ E.add(new THREE.HemisphereLight(0xffffff,0xf0d6a8,1.5));const s=new THREE.DirectionalLight(0xfff0d0,2.3);s.position.set(-26,34,38);s.castShadow=true;s.shadow.mapSize.setScalar(dedo?2048:4096);Object.assign(s.shadow.camera,{left:-52,right:62,top:42,bottom:-42,far:140});s.shadow.bias=-.0006;s.shadow.normalBias=.04;E.add(s);
+ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+}catch(e){console.error(e);bt.textContent='No se pudo dibujar la escena. Recargá la página.';return}
+bt.disabled=false;bt.textContent='Entrar a la plaza';
+
+// posición: x,z en metros; yaw y pitch en radianes
+const Y={x:-11.5,z:26.2,yaw:-.38,pitch:.15};let viaje=null,activa=null,vel=[0,0];
+const mirar=(x,z,p)=>{const dx=p[0]-x,dz=p[2]-z,dy=p[1]-(suelo(x,z)+1.68);return[Math.atan2(-dx,-dz),Math.atan2(dy,Math.hypot(dx,dz))]};
+const pts=PISTAS.map(p=>{const b=document.createElement('button');b.className='punto';b.innerHTML='<b></b>';b.firstChild.textContent=p.n;b.setAttribute('aria-label',p.n);b.onclick=()=>ir(p);cont.appendChild(b);return{p,b,v:new THREE.Vector3(...p.p)}});
+function ir(p,luego){cierra(false);let[yw,pi]=mirar(p.v[0],p.v[1],p.p);yw=Y.yaw+((yw-Y.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;const d=Math.hypot(p.v[0]-Y.x,p.v[1]-Y.z);
+ viaje={a:{...Y},b:{x:p.v[0],z:p.v[1],yaw:yw,pitch:pi},t:0,d:quieto?.01:Math.min(7,1+d/6),fin:()=>{abre(p);luego?.()}}}
+function abre(p){activa=p;const f=$('#ficha');f.querySelector('img').src=`./fotos/${p.id}.jpg`;f.querySelector('img').alt=p.n;f.style.setProperty('--oy',p.oy||'50%');f.querySelector('h2').textContent=p.n;f.querySelector('.txt').textContent=p.t;f.querySelector('.preg').textContent=p.q;f.querySelector('.fte').textContent='Fuente: '+p.f;f.scrollTop=0;f.classList.add('abre');vistas.add(p.id);pistasUI();pts.find(o=>o.p===p).b.classList.add('si');
+ const falta=PISTAS.some(o=>!vistas.has(o.id));$('#sig').textContent=falta?'Siguiente pista':'Terminar'}
+function cierra(foco=true){$('#ficha').classList.remove('abre');activa=null;if(foco)cont.focus({preventScroll:true})}
+const sigue=()=>{const i=activa?PISTAS.indexOf(activa):-1,o=[...PISTAS.slice(i+1),...PISTAS.slice(0,i+1)].find(p=>!vistas.has(p.id));if(o)ir(o);else{cierra();avisa('Encontraste las siete pistas. Ahora explicá con ellas cómo viajaba una noticia en 1917.',12000)}};
+$('#cerrar').onclick=()=>cierra();$('#sig').onclick=sigue;$('#guia').onclick=()=>{if(vistas.size===PISTAS.length){vistas.clear();pts.forEach(o=>o.b.classList.remove('si'));pistasUI()}sigue()};$('#ayuda').onclick=comoMover;
+bt.onclick=()=>{document.body.classList.remove('antes');$('#entrada').classList.add('fuera');cont.focus({preventScroll:true});comoMover()};
+
+// mirar arrastrando
+let ar=null;cont.addEventListener('pointerdown',e=>{if(e.target.closest('.punto'))return;ar=[e.pointerId,e.clientX,e.clientY];cont.setPointerCapture(e.pointerId);cont.classList.add('gira');viaje=null});
+cont.addEventListener('pointermove',e=>{if(!ar||ar[0]!==e.pointerId)return;const k=(dedo?.0052:.0036);Y.yaw+=(e.clientX-ar[1])*k;Y.pitch=Math.max(-.7,Math.min(1.15,Y.pitch+(e.clientY-ar[2])*k));ar[1]=e.clientX;ar[2]=e.clientY});
+for(const n of['pointerup','pointercancel'])cont.addEventListener(n,e=>{if(ar&&ar[0]===e.pointerId){ar=null;cont.classList.remove('gira')}});
+// teclado
+const T={};addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return cierra();if(!$('#entrada').classList.contains('fuera')||/^(BUTTON|A)$/.test(e.target.tagName)&&/^(Enter| )$/.test(e.key))return;T[e.code]=1;if(/^Arrow|^Key[WASD]$/.test(e.code)){viaje=null;e.preventDefault()}});addEventListener('keyup',e=>{T[e.code]=0});addEventListener('blur',()=>{for(const k in T)T[k]=0});
+// palanca
+const J=$('#palanca'),Jp=J.firstElementChild;let j=null,jv=[0,0];const jm=e=>{const r=J.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}jv=[x,y];Jp.style.transform=`translate(${x*34}px,${y*34}px)`};
+J.addEventListener('pointerdown',e=>{j=e.pointerId;J.setPointerCapture(j);viaje=null;jm(e)});J.addEventListener('pointermove',e=>{if(e.pointerId===j)jm(e)});for(const n of['pointerup','pointercancel'])J.addEventListener(n,()=>{j=null;jv=[0,0];Jp.style.transform=''});
+
+let ofx=0,ofy=0;const encuadra=dt=>{const w=innerWidth,h=innerHeight,an=w>620,tx=activa&&an?Math.min(205,w*.2):0,ty=activa&&!an?h*.27:0,e=quieto?1:1-Math.exp(-dt*6);ofx+=(tx-ofx)*e;ofy+=(ty-ofy)*e;if(Math.abs(ofx)+Math.abs(ofy)>.5)C.setViewOffset(w,h,ofx,ofy,w,h);else if(C.view)C.clearViewOffset()};
+let ult=performance.now(),lim=0,cu=0,ct=0;const V=new THREE.Vector3();
+function paso(dt){
+ if(viaje){viaje.t+=dt/viaje.d;const k=Math.min(1,viaje.t),s=k*k*(3-2*k);for(const c of['x','z','yaw','pitch'])Y[c]=viaje.a[c]+(viaje.b[c]-viaje.a[c])*s;if(k>=1){const f=viaje.fin;viaje=null;f?.()}}
+ else{Y.yaw+=((T.ArrowLeft?1:0)-(T.ArrowRight?1:0))*1.5*dt;
+  let ad=(T.ArrowUp||T.KeyW?1:0)-(T.ArrowDown||T.KeyS?1:0)-jv[1],la=(T.KeyD?1:0)-(T.KeyA?1:0)+jv[0];const l=Math.hypot(ad,la);if(l>1){ad/=l;la/=l}
+  const v=(T.ShiftLeft||T.ShiftRight?6:3.2),e=1-Math.exp(-dt*9);vel[0]+=(ad*v-vel[0])*e;vel[1]+=(la*v-vel[1])*e;
+  if(Math.hypot(...vel)>.02){const s=Math.sin(Y.yaw),c=Math.cos(Y.yaw),dx=(-s*vel[0]+c*vel[1])*dt,dz=(-c*vel[0]-s*vel[1])*dt;
+   let va=false;for(const g of[0,.6,-.6,1.15,-1.15]){const k=Math.cos(g),m=Math.sin(g),f=g?Math.max(.45,k):1,ex=(dx*k-dz*m)*f,ez=(dx*m+dz*k)*f;if(libre(Y.x+ex,Y.z+ez)&&(!g||libre(Y.x+ex*6,Y.z+ez*6))){Y.x+=ex;Y.z+=ez;va=true;break}}if(!va&&l>.5&&performance.now()-lim>9000){lim=performance.now();avisa('Hasta aquí llega el dibujo.')}
+   if(activa&&l>.3)cierra(false)}}
+ encuadra(dt);C.position.set(Y.x,suelo(Y.x,Y.z)+1.68,Y.z);C.rotation.set(Y.pitch,Y.yaw,0);C.updateMatrixWorld()}
+function puntos(){const w=innerWidth,h=innerHeight;for(const o of pts){V.copy(o.v).project(C);const d=C.position.distanceTo(o.v),ve=V.z<1&&C.position.z>(o.p.id==='mora'?3.2:o.v.z+.6)&&Math.abs(V.x)<1.05&&Math.abs(V.y)<1.05&&d<48&&!activa;o.b.style.visibility=ve?'visible':'hidden';if(ve){o.b.style.transform=`translate(${(V.x+1)*w/2}px,${(1-V.y)*h/2}px)`;o.b.classList.toggle('cerca',d<13&&!activa)}}}
+let antes='';function cuadro(t){const dt=Math.min(.1,(t-ult)/1000);ult=t;paso(dt);
+ const k=[Y.x,Y.z,Y.yaw,Y.pitch,ofx,ofy].map(n=>n.toFixed(4)).join()+!!activa;if(k===antes&&!sucio){cu=ct=0;return}antes=k;sucio=false;R.render(E,C);puntos();
+ cu++;ct+=dt;if(ct>2.5){const f=cu/ct;if(f<24&&q>.7){q=Math.max(.7,q*.8);mide()}cu=ct=0}}
+R.setAnimationLoop(cuadro);
+window.__t={Y,ir,PISTAS,abre,cierra,paso,R,E,C,puntos,para:()=>R.setAnimationLoop(null),dib:()=>{paso(0);R.render(E,C);puntos()},libre};
+})();
+</script></body></html>
