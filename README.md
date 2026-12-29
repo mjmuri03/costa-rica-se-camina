@@ -38,9 +38,12 @@ El modelo aparece solo en el mapa, en el buscador y en la galería de su provinc
 
 - Título y presentación del sitio: `index.html`
 - Pistas de Correos: `correos.html`, en la lista `PISTAS` (`n` título, `t` explicación, `q` pregunta, `f` fuente)
+- Pistas de la Casona de Santa Rosa: `casona.html`, en la misma lista `PISTAS`
 
 ## Créditos
 
 - Ubicación de Correos y calles del mapa: © colaboradores de OpenStreetMap (ODbL).
+- Planta y ubicación de la Casona de Santa Rosa: © colaboradores de OpenStreetMap (ODbL).
+- Fotos `casona-foto-`: Julián Monge-Nájera, 9 de julio de 1999, vía Wikimedia Commons, CC BY-SA 4.0. `casona-foto-corral.jpg`: Rodtico21, vía Wikimedia Commons, CC BY-SA 4.0. Todas están recortadas y conservan esa licencia.
 - Límites de provincias: Natural Earth (dominio público). Son generalizados: sirven para orientarse, no para medir.
 - Bibliotecas: Leaflet y Three.js. Letras: Josefin Sans y Karla. Sus licencias están en los archivos `LICENCIA-`.

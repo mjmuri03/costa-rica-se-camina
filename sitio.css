@@ -107,3 +107,5 @@ footer p{margin:0;max-width:60ch}footer a{color:#fff}
  #ubicar{position:fixed;top:auto;bottom:16px}
 }
 @media(max-width:700px){#lista.uno a{grid-template-columns:1fr}#provs button{font-size:15px;padding-inline:2px}#provs svg{width:60px;height:62px}}
+/* con el mapa de calles, el título lleva fondo para que se lea */
+@media(min-width:1001px){#inicio:has(.cerca) #panel{background:var(--mar);box-shadow:0 0 0 20px var(--mar);border-radius:2px}}
