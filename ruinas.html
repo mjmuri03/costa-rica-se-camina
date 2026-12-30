@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Ruinas de Cartago</title>
+<meta name="description" content="Recorrido 3D ilustrado por las Ruinas de Cartago, Costa Rica: un templo que nunca se terminó. Ocho pistas con foto, pregunta y fuente.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="ruinas-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<script type="module">
+// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
+import{recorrido}from'./recorrido.js';
+recorrido({id:'ruinas',nombre:'Ruinas de Cartago',provincia:'cartago',modelo:'./ruinas-edificio.js',sombra:[0,-30,62],limites:[-29,29,-76,30],inicio:[0,27,0,.07],
+pregunta:'¿Puede haber ruinas de algo que nunca se terminó?',
+intro:'Caminá por las Ruinas de Santiago Apóstol, en el centro de Cartago. Subí las gradas, entrá a la nave sin techo y buscá ocho pistas.',
+nota:'Ilustración con fotos de Daniel Vargas (2010) y el contorno de OpenStreetMap. Las alturas se calcularon a partir de las fotos. El jardín y la parte de atrás son aproximados.',
+entrar:'Entrar a las Ruinas',final:'Viste las ocho pistas. Si vas a Cartago, buscá en la pared la piedra que más se parezca a la del dibujo.',
+pistas:[
+{id:'fachada',n:'Un templo sin estrenar',p:[4.6,9,.4],v:[5,21],oy:'45%',u:'https://commons.wikimedia.org/wiki/File:Old_Ruins_in_Cartago,_Costa_Rica_by_Daniel_Vargas_-_12.jpg',l:1,c:'Daniel Vargas, 2010',t:'Este templo no se cayó: se quedó a medio hacer. Los planos del alemán Franz Kurtze llevan fecha de 1862 y la obra arrancó hacia 1870. Estuvo detenida unos treinta años, siguió en 1903 y se abandonó después del terremoto del 4 de mayo de 1910.',q:'Si nunca se terminó, ¿por qué le decimos ruinas?',f:'Instituto Costarricense de Turismo, visitcostarica.com. La Teja pone el inicio de la obra en la década de 1860.'},
+{id:'romanico',n:'Arcos redondos',p:[10.4,6.4,.3],v:[14,11.5],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Old-ruins-in-cartago-daniel-vargas19.jpg',l:1,c:'Daniel Vargas, 2010',t:'Arcos de medio punto, paredes gruesas y bloques de piedra bien cortados: así construían muchas iglesias en la Europa medieval. Se dice que es el único templo de Costa Rica en ese estilo, el románico.',q:'¿Por qué una ciudad del siglo XIX escogería un estilo con siglos de antigüedad?',f:'Wikipedia en inglés, «Santiago Apóstol Parish Ruins», y observación de las fotos.'},
+{id:'placa',n:'La placa de 1991',p:[5.35,3.6,.6],v:[5.5,6.2],oy:'70%',u:'https://commons.wikimedia.org/wiki/File:Old_Ruins_in_Cartago,_Costa_Rica_by_Daniel_Vargas_-_16.jpg',l:1,c:'Daniel Vargas, 2010',t:'La Municipalidad de Cartago puso esta placa en 1991. Recuerda el acta de independencia del 29 de octubre de 1821 y los nombres de quienes la firmaron.',q:'El templo no existía en 1821. ¿Por qué se habrá puesto aquí la placa?',f:'Texto de la placa en la foto.'},
+{id:'campana',n:'La campana',p:[0,6,0],v:[0,5.6],oy:'45%',u:'https://commons.wikimedia.org/wiki/File:Old_Ruins_in_Cartago,_Costa_Rica_by_Daniel_Vargas_-_14.jpg',l:1,c:'Daniel Vargas, 2010',t:'Bajo el arco del centro cuelga una campana, sujeta con cadenas a una viga de metal. La viga es moderna y la campana tiene el borde quebrado. No se halló un documento que diga de dónde vino ni cuándo la colgaron.',q:'¿A quién le preguntarías en Cartago para averiguarlo?',f:'Observación de la foto. Dato pendiente de investigar.'},
+{id:'jardin',n:'Una nave con jardín',p:[1.5,2.3,-13.5],v:[-3.6,-5.5],oy:'60%',u:'https://commons.wikimedia.org/wiki/File:Old_Ruins_in_Cartago,_Costa_Rica_by_Daniel_Vargas_-_27.jpg',l:1,c:'Daniel Vargas, 2010',t:'Aquí irían las bancas y el techo. Hoy hay plantas, un estanque y gente de paseo. El lugar es monumento protegido desde 1982.',q:'¿Qué se gana y qué se pierde cuando un templo se vuelve jardín?',f:'Decreto Ejecutivo 13799-C de 1982 y observación de las fotos.'},
+{id:'gradas',n:'Gradas a ningún lado',p:[-20.8,4.6,-6.8],v:[-13.4,-6.4],oy:'60%',u:'https://commons.wikimedia.org/wiki/File:Old-ruins-in-cartago-daniel-vargas08.jpg',l:1,c:'Daniel Vargas, 2010',t:'Dentro de la torre hay una escalera de piedra que sube y se corta. Estas torres se quedaron sin la parte de arriba.',q:'Seguí la escalera con la vista. ¿Qué habría al final si la obra hubiera continuado?',f:'Observación de las fotos.'},
+{id:'leyenda',i:'jardin',n:'El padre sin cabeza',p:[9.8,4.6,-24],v:[4.6,-18.5],oy:'30%',u:'https://commons.wikimedia.org/wiki/File:Old_Ruins_in_Cartago,_Costa_Rica_by_Daniel_Vargas_-_27.jpg',l:1,c:'Daniel Vargas, 2010',t:'Se cuenta que un sacerdote sin cabeza se aparece entre estas paredes. Un historiador consultado por La Teja explicó que las fechas no calzan: lo que narra la leyenda sería anterior a este templo.',q:'Si no pasó, ¿qué nos dice la leyenda sobre la gente que la cuenta?',f:'La Teja, reportaje sobre las Ruinas de Cartago.'},
+{id:'solar',n:'Antes hubo otras',p:[18.4,6,-66],v:[25,-56],oy:'35%',u:'https://commons.wikimedia.org/wiki/File:Old_Ruins_in_Cartago,_Costa_Rica_by_Daniel_Vargas_-_21.jpg',l:1,c:'Daniel Vargas, 2010',t:'En este mismo solar hubo iglesias desde 1575. Una se consagró en 1662, aguantó varios temblores y cayó con el del 2 de setiembre de 1841. La que ves se empezó después.',q:'Si la tierra ya había botado una iglesia aquí, ¿por qué construir otra en el mismo sitio?',f:'Wikipedia en inglés, «Santiago Apóstol Parish Ruins», y visitcostarica.com.'}
+]});
+</script>
+</body></html>

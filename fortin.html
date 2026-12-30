@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Fortín de Heredia</title>
+<meta name="description" content="Recorrido 3D ilustrado por el Fortín de Heredia, Costa Rica. Seis pistas con foto, pregunta y fuente.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="fortin-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<script type="module">
+// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
+import{recorrido}from'./recorrido.js';
+recorrido({id:'fortin',nombre:'Fortín de Heredia',provincia:'heredia',modelo:'./fortin-edificio.js',sombra:[0,4,34],luz:[-24,38,36],limites:[-23,30,-17.5,37],inicio:[-3,30,-.1,.15],
+pregunta:'¿Quién construye un fortín donde no hay guerra?',
+intro:'Caminá alrededor del Fortín de Heredia. Miralo desde la plaza, dale la vuelta por el parque y buscá seis pistas.',
+nota:'Dibujado con las medidas de la planta y el corte que publicó Axxis10 en 2010. El anfiteatro se copió de sus fotos. El parque, los edificios de ladrillo y la parroquia son aproximados.',
+entrar:'Entrar al parque',final:'Viste las seis pistas. Si pasás por Heredia, contá los huecos de una sola cara del Fortín.',
+pistas:[
+{id:'torre',n:'Un comandante que dibujaba',p:[0,9.4,3],v:[2.4,23.4],oy:'40%',u:'https://commons.wikimedia.org/wiki/File:Fortin_y_anfiteatro.JPG',c:'Axxis10, 2010',t:'Fadrique Gutiérrez diseñó el Fortín y lo mandó a construir en 1876. Era comandante de plaza, pero también dibujante y escultor. Había planeado tres torres y solo se hizo esta.',q:'¿Qué ves aquí que parezca más de un artista que de un militar?',f:'CRHoy, nota sobre las obras frente al Fortín, y publicación «Heredia» de altdigital en Issuu.'},
+{id:'troneras',n:'¿Huecos al revés?',p:[1.8,3.7,3.4],v:[13.6,9.6],oy:'22%',u:'https://commons.wikimedia.org/wiki/File:Fortin_suroeste.JPG',c:'Axxis10, 2010',t:'Los huecos son anchos por fuera y angostos por dentro. En un fuerte se espera lo contrario, y por eso se cuenta que el diseñador se equivocó. Otra explicación dice que fue a propósito: la bala de plomo pegaría en el borde y no entraría.',q:'¿Cuál versión te convence más? ¿Qué prueba harías para decidir?',f:'Publicación «Heredia» de altdigital en Issuu, que defiende la segunda versión.'},
+{id:'materiales',i:'troneras',n:'Piedra abajo, ladrillo arriba',p:[3.3,5.6,0],v:[14.3,-1],oy:'40%',u:'https://commons.wikimedia.org/wiki/File:Fortin_suroeste.JPG',c:'Axxis10, 2010',t:'La base es cuadrada y de piedra. Encima hay un cilindro de ladrillo, y arriba un remate de ocho lados con ventanas en forma de trébol.',q:'¿Por qué poner la piedra abajo y el ladrillo arriba?',f:'Planta y corte de Axxis10 (2010) y observación de las fotos.'},
+{id:'corte',n:'La torre por dentro',p:[0,7,-3],v:[1.5,-14],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Seccion_fortin.jpg',c:'Axxis10, 2010',t:'Este dibujo se llama corte: muestra el edificio como si lo partieran por la mitad. La torre mide 13,24 metros. Una escalera de caracol sube por el centro y pasa por cuatro niveles.',q:'Buscá la escalera en el corte. ¿Cuántas personas creés que cabían en cada piso?',f:'Corte de Axxis10, Wikimedia Commons, 2010.'},
+{id:'planta',n:'Una planta con compás',p:[-3.4,4.9,-3.4],v:[-8.8,-7.6],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Fortin_planta.jpg',c:'Axxis10, 2010',t:'Vista desde arriba, la torre es un círculo dentro de un cuadrado. En el círculo hay dieciséis pilares, a la misma distancia uno del otro. En una esquina se pega una torrecilla redonda.',q:'¿Cómo repartirías un círculo en dieciséis partes con una cuerda y una estaca?',f:'Planta de Axxis10, Wikimedia Commons, 2010.'},
+{id:'simbolo',i:'torre',n:'De fuerte a símbolo',p:[0,-.6,14],v:[-8,22.6],oy:'75%',u:'https://commons.wikimedia.org/wiki/File:Fortin_y_anfiteatro.JPG',c:'Axxis10, 2010',t:'El Fortín es monumento nacional desde el 2 de noviembre de 1974. En 1992 se le nombró símbolo del cantón de Heredia. Frente a la torre hoy hay un anfiteatro.',q:'¿Qué hace que un edificio represente a toda una comunidad?',f:'CRHoy y publicación «Heredia» de altdigital en Issuu.'}
+]});
+</script>
+</body></html>

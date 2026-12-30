@@ -39,11 +39,24 @@ El modelo aparece solo en el mapa, en el buscador y en la galería de su provinc
 - Título y presentación del sitio: `index.html`
 - Pistas de Correos: `correos.html`, en la lista `PISTAS` (`n` título, `t` explicación, `q` pregunta, `f` fuente)
 - Pistas de la Casona de Santa Rosa: `casona.html`, en la misma lista `PISTAS`
+- Los otros ocho recorridos: cada uno en su página (`ruinas.html`, `basilica.html`, `ujarras.html`, `museo.html`, `fanal.html`, `fortin.html`, `grecia.html`, `blackstar.html`), en la lista `pistas`
+
+Esos ocho comparten tres archivos: `recorrido.js` y `recorrido.css` (la caminata, los botones y las fichas) y `taller.js` (las piezas con que se dibujan los edificios). Si falta uno, no abre ninguno de los ocho.
 
 ## Créditos
 
 - Ubicación de Correos y calles del mapa: © colaboradores de OpenStreetMap (ODbL).
 - Planta y ubicación de la Casona de Santa Rosa: © colaboradores de OpenStreetMap (ODbL).
 - Fotos `casona-foto-`: Julián Monge-Nájera, 9 de julio de 1999, vía Wikimedia Commons, CC BY-SA 4.0. `casona-foto-corral.jpg`: Rodtico21, vía Wikimedia Commons, CC BY-SA 4.0. Todas están recortadas y conservan esa licencia.
+- Fotos de los otros recorridos, vía Wikimedia Commons, recortadas y con su licencia original. Cada ficha enlaza a la foto completa:
+  - `ruinas-foto-`: Daniel Vargas, 2010, CC BY-SA 3.0.
+  - `ujarras-foto-`: Mario Roberto Durán Ortiz, 2022, CC BY-SA 4.0.
+  - `basilica-foto-`: Mario Roberto Durán Ortiz, 2018, CC BY-SA 4.0. `cupula`: Esteban Folch, 2017, CC BY-SA 4.0. `juana`: Rodtico21, 2014, CC BY-SA 2.0.
+  - `museo-foto-`: Mario Roberto Durán Ortiz, 2019 y 2020, CC BY-SA 4.0. `balas` y `comandantes`: Antonio Solera, 2010, CC BY 3.0. `torreones`: John Wolf, 2009, CC BY 2.0.
+  - `fanal-foto-`: Mario Roberto Durán Ortiz, 2023, CC BY-SA 4.0. `reloj`: Guanlong D., 2012, CC BY 2.0. `sol`: Pequeño mar, 2024, CC BY-SA 4.0.
+  - `fortin-foto-`: Axxis10, 2010, CC BY-SA 4.0.
+  - `grecia-foto-fachada.jpg`: The LEAF Project, 2012, CC BY-SA 2.0. `grecia-foto-altar.jpg`: Jerrye y Roy Klotz, 2009, CC BY-SA 3.0.
+  - `blackstar-foto-esquina.jpg`: Wuapinmon, 2011, CC BY-SA 3.0. `blackstar-foto-incendio.jpg`: AndSalx95, 2016, CC BY-SA 4.0.
+- Ubicación y largo de los ocho lugares: © colaboradores de OpenStreetMap (ODbL).
 - Límites de provincias: Natural Earth (dominio público). Son generalizados: sirven para orientarse, no para medir.
 - Bibliotecas: Leaflet y Three.js. Letras: Josefin Sans y Karla. Sus licencias están en los archivos `LICENCIA-`.
