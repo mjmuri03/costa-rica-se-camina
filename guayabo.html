@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Monumento Nacional Guayabo | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Monumento Nacional Guayabo, Turrialba, Costa Rica. Bajá del mirador, seguí el agua y subí al montículo central.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="guayabo-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
+<script type="module">
+import{recorrido}from'./recorrido.js';
+recorrido({id:'guayabo',nombre:'Monumento Nacional Guayabo',provincia:'cartago',modelo:'./guayabo-edificio.js',sombra:[-10,-10,130],limites:[-88,64,-236,146],inicio:[42,136,0.42,-0.13],
+pregunta:'¿Qué cuenta un lugar que dejó piedras y ninguna palabra escrita?',
+intro:'Caminá por Guayabo de Turrialba. Empezá en el mirador, bajá al acueducto, subí al montículo central y salí por la calzada.',
+nota:'La planta se calcó del plano de Óscar Fonseca (1979), publicado por la UCR en 2015. Los alzados salen de fotos de Jimena Murillo (2023) y de Wikimedia Commons. El relieve, el bosque, el sendero del mirador y el lugar del monolito son aproximados.',
+entrar:'Entrar a Guayabo'
+});
+</script>
+</body></html>

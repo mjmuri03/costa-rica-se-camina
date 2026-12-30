@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Escuela Metálica | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Escuela Metálica, San José, Costa Rica. Entrá a una escuela de acero que llegó en barco desde Amberes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="metalica-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
+<script type="module">
+import{recorrido}from'./recorrido.js';
+recorrido({id:'metalica',nombre:'Escuela Metálica',provincia:'san-jose',modelo:'./metalica-edificio.js',sombra:[0,-9,42],luz:[-30,40,40],limites:[-28,28,-38,25],inicio:[0,22,0,0.12],
+pregunta:'¿Cómo llega una escuela entera en barco?',
+intro:'Caminá por el Edificio Metálico de San José. Mirá la fachada desde la plaza, cruzá la puerta y salí a los patios.',
+nota:'Ilustración con fotos de Jimena Murillo Murillo (2025), Javier Losa (2010), Adam Jones (2013) y Alejandro Álvarez Taborda (2017), sobre la planta dibujada por Henryficar. Las medidas se calcularon a partir de las fotos. No se hallaron fotos libres del interior: los patios, las galerías y las gradas son una interpretación de la planta.',
+entrar:'Entrar a la escuela'
+});
+</script>
+</body></html>

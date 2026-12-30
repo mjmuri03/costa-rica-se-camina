@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Teatro Variedades | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Teatro Variedades, San José, Costa Rica. Pará en la calle 5 y mirá una fachada con dragones, máscaras y una lira.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="variedades-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
+<script type="module">
+import{recorrido}from'./recorrido.js';
+recorrido({id:'variedades',nombre:'Teatro Variedades',provincia:'san-jose',modelo:'./variedades-edificio.js',sombra:[0,-1,24],luz:[-14,26,34],limites:[-27,27,0.3,12],inicio:[1.5,10.9,0,0.2],
+pregunta:'¿Qué cuenta un cine cuando está cerrado?',
+intro:'Pasá por la calle 5 de San José y mirá el Teatro Variedades desde afuera.',
+nota:'Ilustración con fotos de Jimena Murillo Murillo (2025), Rodtico21 (2013) y Guanlong D. (2012). Las medidas se calcularon a partir de las fotos. No se dibujó el interior porque no se hallaron fotos libres. Los edificios vecinos están simplificados.',
+entrar:'Entrar a la calle 5'
+});
+</script>
+</body></html>

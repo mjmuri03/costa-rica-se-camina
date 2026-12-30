@@ -21,7 +21,7 @@ export const DIB={
 export const K={po:0x5b4030,vi:0x6f503c,os:0x33231a,ne:0x2a2521,roca:0x82746a,roc2:0x6b5f57,ve:0x86a558,vo:0x638647,vl:0xa9bd6b,tr:0x7a624c,hi:0x4c4a45,cr:0xf3ead6,bl:0xfbf6ea,am:0xe6d2a6,me:0x8a8578,az:0x1f4f8f,ro:0xc8252f,oro:0xd8a93f,cal:0xe9dfca,vid:0x3d5360};
 
 export function taller({terreno=()=>0,dib={}}={}){
-const G=new T.Group(),B={},X={},L=[],CAJAS=[],REDONDOS=[],PISOS=[],D={...dib};let M=null;
+const G=new T.Group(),B={},X={},L=[],CAJAS=[],REDONDOS=[],PISOS=[],D={...dib};let M=null,NV=[];
 const mueve=(m,f)=>{const a=M;M=a?a.clone().multiply(m):m;f();M=a};
 const en=(x,y,z,ry,f)=>mueve(new T.Matrix4().makeRotationY(ry).setPosition(x,y,z),f);
 const limpia=(g,uv)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal'&&!(uv&&k==='uv'))g.deleteAttribute(k);if(M)g.applyMatrix4(M);return g};
@@ -52,9 +52,11 @@ const hueco=(k,w,h,o=0)=>{// centrado abajo en 0,0 ; o = cuánto crece hacia afu
 const mueveF=(s,x,y,Cl)=>{const P=s.getPoints(14).map(p=>new T.Vector2(p.x+x,p.y+y));return new Cl(P)};
 const ext=(s,d,x,y,z,c,ln=1,cs=14)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:cs});if(typeof c==='string'){const u=g.attributes.uv,[a,b]=D[c];for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)/a,u.getY(i)/b)}put(at(g,x,y,z),c,ln)};
 /* choques en coordenadas locales */
-const cho=(a,b,c,d,bajo=0)=>{if(!M){CAJAS.push([Math.min(a,b),Math.max(a,b),Math.min(c,d),Math.max(c,d),bajo]);return}const P=[[a,c],[b,c],[b,d],[a,d]].map(q=>new T.Vector3(q[0],0,q[1]).applyMatrix4(M)),xs=P.map(p=>p.x),zs=P.map(p=>p.z),e=new T.Vector3().subVectors(P[1],P[0]);const an=Math.abs(e.x),bn=Math.abs(e.z);
- if(an<.02||bn<.02||a===b||c===d)CAJAS.push([Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs),bajo]);else{const l=Math.abs(b-a),q=Math.abs(d-c),r=Math.min(l,q)/2,R=Math.max(r,.2),n=Math.max(1,Math.ceil(Math.max(l,q)/(R*1.4)));for(let i=0;i<=n;i++){const t=i/n,x=l>q?mix(Math.min(a,b)+r,Math.max(a,b)-r,t):(a+b)/2,z=l>q?(c+d)/2:mix(Math.min(c,d)+r,Math.max(c,d)-r,t),v=new T.Vector3(x,0,z).applyMatrix4(M);REDONDOS.push([v.x,v.z,R])}}};
-const red=(x,z,r)=>{const v=new T.Vector3(x,0,z);if(M)v.applyMatrix4(M);REDONDOS.push([v.x,v.z,r])};
+const cho=(a,b,c,d,bajo=0)=>{if(!M){CAJAS.push([Math.min(a,b),Math.max(a,b),Math.min(c,d),Math.max(c,d),bajo,...NV]);return}const P=[[a,c],[b,c],[b,d],[a,d]].map(q=>new T.Vector3(q[0],0,q[1]).applyMatrix4(M)),xs=P.map(p=>p.x),zs=P.map(p=>p.z),e=new T.Vector3().subVectors(P[1],P[0]);const an=Math.abs(e.x),bn=Math.abs(e.z);
+ if(an<.02||bn<.02||a===b||c===d)CAJAS.push([Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs),bajo,...NV]);else{const l=Math.abs(b-a),q=Math.abs(d-c),r=Math.min(l,q)/2,R=Math.max(r,.2),n=Math.max(1,Math.ceil(Math.max(l,q)/(R*1.4)));for(let i=0;i<=n;i++){const t=i/n,x=l>q?mix(Math.min(a,b)+r,Math.max(a,b)-r,t):(a+b)/2,z=l>q?(c+d)/2:mix(Math.min(c,d)+r,Math.max(c,d)-r,t),v=new T.Vector3(x,0,z).applyMatrix4(M);REDONDOS.push([v.x,v.z,R,...NV])}}};
+const red=(x,z,r)=>{const v=new T.Vector3(x,0,z);if(M)v.applyMatrix4(M);REDONDOS.push([v.x,v.z,r,...NV])};
+/* choques que solo valen entre dos alturas del piso: para edificios de varios niveles */
+const nivel=(a,b,f)=>{const n=NV;NV=[a,b];f();NV=n};
 /* muro mirando a +z: de x=a a x=b, base y0. vanos {x,y,w,h,k,m:marco,cm:color,f:relleno,pasa} ; perfil: puntos del borde superior de derecha a izquierda */
 const muro=(a,b,y0,y1,e,t,vanos=[],o={})=>{
  const P=[[a,y0],[b,y0],...(o.perfil??[[b,y1],[a,y1]])],s=forma(P);for(const v of vanos)if(v.f!=='ciego')s.holes.push(mueveF(hueco(v.k,v.w,v.h),v.x,v.y,T.Path));
@@ -78,7 +80,7 @@ const gradas=(n,x0,x1,z0,z1,ya,yb,eje,c,base)=>{for(let i=0;i<n;i++){const y=yb+
 const piso=(x0,x1,z0,z1,y)=>PISOS.push([x0,x1,z0,z1,()=>y]);
 const rampa=(x0,x1,z0,z1,ya,yb,eje='z')=>PISOS.push([x0,x1,z0,z1,(x,z)=>eje==='z'?mix(ya,yb,(z-z0)/(z1-z0)):mix(ya,yb,(x-x0)/(x1-x0))]);
 const pisof=(x0,x1,z0,z1,f)=>PISOS.push([x0,x1,z0,z1,f]);
-const suelo=(x,z)=>{let y=null;for(const p of PISOS)if(x>=p[0]&&x<=p[1]&&z>=p[2]&&z<=p[3]){const v=p[4](x,z);if(v!=null&&(y===null||v>y))y=v}const t=terreno(x,z);return y===null?t:Math.max(y,t)};
+const suelo=(x,z,yo)=>{let y=null;for(const p of PISOS)if(x>=p[0]&&x<=p[1]&&z>=p[2]&&z<=p[3]){const v=p[4](x,z);if(v!=null&&(yo===undefined||v<=yo+.55)&&(y===null||v>y))y=v}const t=terreno(x,z);return y===null?t:Math.max(y,t)};
 /* mobiliario urbano y plantas */
 const farol=(x,z,h=3.4,c=0x33433c)=>{const y=suelo(x,z);cil(x,y,z,.17,.5,c,.1,10);cil(x,y+.5,z,.05,h-.5,c,.045,8,0);cil(x,y+h,z,.13,.42,0xf7efd9,.2,6);cil(x,y+h+.42,z,.24,.2,c,.04,6);red(x,z,.2)};
 const banca=(x,z,r,c=K.vi)=>en(x,suelo(x,z),z,r,()=>{box(0,.42,0,1.7,.07,.46,c);box(0,.62,-.24,1.7,.4,.06,c);for(const s of[-.65,.65])box(s,0,0,.09,.42,.42,K.hi);cho(-.9,.9,-.32,.3,1)});
@@ -115,4 +117,4 @@ const letrero=(id,x,y,z,w,h,f)=>{D[id]??=[w,h,()=>tela(Math.round(1024),Math.rou
 const arma=()=>{let tri=0;for(const c in B){const g=une(B[c]);tri+=g.attributes.position.count/3;const m=new T.Mesh(g,toon({color:+c,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;G.add(m)}
  for(const t in X){const m=new T.Mesh(une(X[t]),toon({map:D[t][2](),side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;tri+=m.geometry.attributes.position.count/3;G.add(m)}
  const li=une(L.map(g=>{for(const k of Object.keys(g.attributes))if(k!=='position')g.deleteAttribute(k);return g}));G.add(new T.LineSegments(li,new T.LineBasicMaterial({color:0x40291a,transparent:true,opacity:.7})));G.userData={tri,lin:li.attributes.position.count/2,suelo,CAJAS,REDONDOS};return G};
-return{G,D,en,mueve,put,pone,at,mat,box,caja,cil,esf,torno,palo,viga,roca,forma,hueco,mueveF,ext,cho,red,muro,cumbre,faldon,gradas,piso,rampa,pisof,suelo,farol,banca,seto,flores,palma,gran,bosque,zacate,tierra,cerros,casas,ronda,bandera,letrero,arma,toon,CAJAS,REDONDOS}}
+return{G,D,en,mueve,put,pone,at,mat,box,caja,cil,esf,torno,palo,viga,roca,forma,hueco,mueveF,ext,cho,red,nivel,muro,cumbre,faldon,gradas,piso,rampa,pisof,suelo,farol,banca,seto,flores,palma,gran,bosque,zacate,tierra,cerros,casas,ronda,bandera,letrero,arma,toon,CAJAS,REDONDOS}}

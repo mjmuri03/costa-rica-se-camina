@@ -1,28 +1,20 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Fábrica Nacional de Licores</title>
-<meta name="description" content="Recorrido 3D ilustrado por la antigua Fábrica Nacional de Licores, hoy CENAC, en San José, Costa Rica. Siete pistas con pregunta y fuente.">
+<title>Fábrica Nacional de Licores | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Fábrica Nacional de Licores, San José, Costa Rica. Entrá por la puerta del reloj y salí por un portalón que imita a Toledo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="fanal-figura.png">
 <link rel="stylesheet" href="recorrido.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
 </head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
 <script type="module">
-// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
 import{recorrido}from'./recorrido.js';
-recorrido({id:'fanal',nombre:'Fábrica Nacional de Licores',provincia:'san-jose',modelo:'./fanal-edificio.js',sombra:[0,-46,74],luz:[40,38,14],limites:[-46,50,-102,30],inicio:[6,14,.35,.09],
+recorrido({id:'fanal',nombre:'Fábrica Nacional de Licores',provincia:'san-jose',modelo:'./fanal-edificio.js',sombra:[0,-46,74],luz:[40,38,14],limites:[-46,50,-102,30],inicio:[6,14,0.35,0.09],
 pregunta:'¿Por qué un país pondría su propia fábrica de licor?',
-intro:'Caminá por la antigua Fábrica Nacional de Licores, hoy Centro Nacional de la Cultura, en San José. Entrá por la puerta del reloj, cruzá hasta el portalón y buscá siete pistas.',
+intro:'Caminá por la antigua Fábrica Nacional de Licores, hoy Centro Nacional de la Cultura, en San José. Entrá por la puerta del reloj y cruzá hasta el portalón.',
 nota:'Las dos portadas se dibujaron con fotos de 2012, 2023 y 2024. Las torres, las bodegas, la casona y la fuente son una interpretación: no se encontró un plano para copiar.',
-entrar:'Entrar a la fábrica',final:'Viste las siete pistas. Donde se hacía guaro hoy se baila, se actúa y se expone arte.',
-pistas:[
-{id:'reloj',n:'La puerta del reloj',p:[0,5.65,.5],v:[2.6,10.6],oy:'35%',u:'https://commons.wikimedia.org/wiki/File:CENAC_SJ_CR.jpg',l:4,c:'Guanlong D., 2012',t:'La fábrica se creó en 1853, en el gobierno de Juan Rafael Mora. El ingeniero alemán Franz Kurtze dirigió la obra, que empezó a trabajar el 24 de agosto de 1856. Es el mismo Kurtze que firmó los planos de las Ruinas de Cartago.',q:'¿Para qué le servía a una fábrica un reloj que se viera desde la calle?',f:'La Nación, «La firme herencia de un vicio». La fecha del reloj no se confirmó.'},
-{id:'agua',n:'El agua decidió el lugar',p:[0,1.7,-21],v:[3.2,-16.6],u:'',t:'Este terreno se escogió porque tenía una caída de agua. La fuente del dibujo no existió: está aquí para recordarla.',q:'¿En qué pasos de hacer licor se necesita agua?',f:'La Nación, «La firme herencia de un vicio». No hay foto de esta pista.'},
-{id:'torre',n:'Las torres de destilar',p:[-6.5,9,-40],v:[-1.4,-31],u:'',t:'Entre 1853 y 1856 se levantaron torres para destilar. La principal sigue en pie: es de bloques de piedra de Pavas y calicanto, y se la considera la más antigua del país. La humedad la dañó desde el principio y hubo que restaurarla. En el dibujo su forma y su altura son aproximadas.',q:'¿Por qué habría tanta humedad en una torre donde se hervía líquido?',f:'Semanario Universidad, «Restauran la torre más antigua del país», y La Nación, «La firme herencia de un vicio». No hay foto de esta pista.'},
-{id:'monopolio',n:'Un negocio del Estado',p:[12.4,1.6,-62.5],v:[11.8,-58.6],u:'',t:'Hacia 1851 el Estado se reservó el negocio del licor y dos años después creó esta fábrica. Se dieron dos razones: proteger la salud, porque había licores con sustancias tóxicas, y llevar dinero a las cuentas públicas.',q:'De las dos razones, ¿cuál creés que pesó más? ¿Cómo lo averiguarías?',f:'Archivo Nacional de Costa Rica, descripción del fondo Fábrica Nacional de Licores, y El Observador. No hay foto de esta pista.'},
-{id:'cultura',n:'De bodega a museo',p:[16.2,3,-53],v:[11.9,-55.6],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Antigua_Fabrica_Nacional_de_Licores_CRI_06_2023_4180.jpg',c:'Mario Roberto Durán Ortiz, 2023',t:'La fábrica trabajó aquí hasta 1981 y se mudó a Grecia, Alajuela. En 1994 abrió en el mismo lugar el Centro Nacional de la Cultura, con el Museo de Arte y Diseño Contemporáneo y salas de teatro y danza.',q:'¿Qué otro edificio de tu comunidad podría tener un segundo uso?',f:'Howler Magazine, «Liquor Factory Legacy».'},
-{id:'portalon',n:'Un portalón para impresionar',p:[34.1,7.4,-86.1],v:[43.2,-94.6],oy:'30%',u:'https://commons.wikimedia.org/wiki/File:Antigua_Fabrica_Nacional_de_Licores_CRI_06_2023_4182.jpg',c:'Mario Roberto Durán Ortiz, 2023',t:'Este portal es mucho más nuevo que la fábrica. Teodorico Quirós lo diseñó a partir de la Puerta de Bisagra de Toledo. Lleva piedra de Pavas y piedras de un templo viejo de San Antonio de Belén.',q:'¿Por qué hacer en el siglo XX una puerta que parece de otro siglo?',f:'La Nación, «La puerta horaria de la antigua Fábrica Nacional», que cita el Diario de Costa Rica del 11 de mayo de 1941. Otro artículo del mismo diario da 1943.'},
-{id:'sol',n:'El tiempo huye',p:[28.5,3,-91],v:[32.2,-95.4],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Museo_de_Arte_y_Dise%C3%B1o_Contempor%C3%A1neo.jpg',c:'Pequeño mar, 2024',t:'Junto al portalón hay un reloj de sol de Juan Manuel Sánchez. Dice «Tempus fugit», el tiempo huye. Samuel Sáenz Flores calculó después las correcciones para leerlo bien.',q:'La sombra y tu celular no marcan exactamente la misma hora. ¿Por qué?',f:'La Nación, «La puerta horaria de la antigua Fábrica Nacional».'}
-]});
+entrar:'Entrar a la fábrica'
+});
 </script>
 </body></html>

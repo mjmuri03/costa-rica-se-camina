@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Iglesia de San José de Orosi | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Iglesia de San José de Orosi, Paraíso, Costa Rica. Entrá a una iglesia de adobe que sigue en uso.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="orosi-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
+<script type="module">
+import{recorrido}from'./recorrido.js';
+recorrido({id:'orosi',nombre:'Iglesia de San José de Orosi',provincia:'cartago',modelo:'./orosi-edificio.js',sombra:[6,-12,40],luz:[-34,40,46],limites:[-26,38,-40,26],inicio:[0,23,0,0.1],
+pregunta:'¿Cómo aguanta de pie una iglesia hecha de barro?',
+intro:'Caminá por la iglesia de San José de Orosi, en Paraíso de Cartago. Cruzá el jardín, entrá a la nave y salí al convento.',
+nota:'Ilustración con fotos de Jimena Murillo Murillo (2023) y Bernard Gagnon (2023), sobre la planta dibujada por Henryficar. Las medidas se calcularon a partir de las fotos. El patio del convento y el jardín son aproximados.',
+entrar:'Entrar a Orosi'
+});
+</script>
+</body></html>

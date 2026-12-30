@@ -1,28 +1,20 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Iglesia metálica de Grecia</title>
-<meta name="description" content="Recorrido 3D ilustrado por la iglesia metálica de Grecia, Alajuela, Costa Rica. Siete pistas con pregunta y fuente.">
+<title>Iglesia metálica de Grecia | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Iglesia metálica de Grecia, Grecia, Costa Rica. Rodeá la fuente y entrá a una iglesia de hierro que llegó en barco, tren y carreta.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="grecia-figura.png">
 <link rel="stylesheet" href="recorrido.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
 </head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
 <script type="module">
-// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
 import{recorrido}from'./recorrido.js';
-recorrido({id:'grecia',nombre:'Iglesia metálica de Grecia',provincia:'alajuela',modelo:'./grecia-edificio.js',sombra:[0,-16,58],limites:[-30,30,-64,44],inicio:[-6,40,-.14,.2],
+recorrido({id:'grecia',nombre:'Iglesia metálica de Grecia',provincia:'alajuela',modelo:'./grecia-edificio.js',sombra:[0,-16,58],limites:[-30,30,-64,44],inicio:[-6,40,-0.14,0.2],
 pregunta:'¿Cómo llega una iglesia entera en barco?',
-intro:'Caminá por la Iglesia de Nuestra Señora de las Mercedes, en Grecia de Alajuela. Rodeá la fuente, subí las gradas, entrá y buscá siete pistas.',
+intro:'Caminá por la Iglesia de Nuestra Señora de las Mercedes, en Grecia de Alajuela. Rodeá la fuente, subí las gradas y entrá.',
 nota:'La fachada se dibujó con fotos de 2012 y el altar con una de 2009. El largo sale de OpenStreetMap. El resto del interior y la parte de atrás son una interpretación.',
-entrar:'Entrar a Grecia',final:'Viste las siete pistas. La próxima vez que pasés por una iglesia, tocá la pared: ¿de qué está hecha?',
-pistas:[
-{id:'fachada',n:'Paredes de hierro',p:[-3.4,13,.4],v:[-10.6,14.8],oy:'45%',u:'https://commons.wikimedia.org/wiki/File:Iglesia_de_La_Merced._Grecia.jpg',l:2,c:'The LEAF Project, 2012',t:'Las paredes son placas de hierro unidas con remaches. Las hicieron en Bélgica, en los talleres de la Société de Couillet. La iglesia se armó aquí entre 1894 y 1897.',q:'¿Qué ventajas tendría el hierro en un país donde tiembla y llueve tanto?',f:'Wikipedia en inglés, «Grecia, Costa Rica», y La República, «Historia de la iglesia del cantón de Grecia de Alajuela».'},
-{id:'mito',i:'fachada',n:'¿Se equivocaron de Grecia?',p:[0,6.6,.4],v:[1.6,8.6],oy:'80%',u:'https://commons.wikimedia.org/wiki/File:Iglesia_de_La_Merced._Grecia.jpg',l:2,c:'The LEAF Project, 2012',t:'Se cuenta que la iglesia iba para Grecia, el país de Europa, y llegó aquí por error. No fue así: hay registros del pedido, del envío y de la obra. Participaron la gente del pueblo, la Iglesia, el gobierno y Alejo Jiménez Bonnefil, un exportador de café que tramitó la compra.',q:'¿Por qué el cuento del error se repite más que la historia del pedido?',f:'Wikipedia en inglés, «Grecia, Costa Rica».'},
-{id:'reloj',i:'fachada',n:'Un reloj sin gemelo',p:[8.25,24.2,.3],v:[10.4,15.6],oy:'22%',u:'https://commons.wikimedia.org/wiki/File:Iglesia_de_La_Merced._Grecia.jpg',l:2,c:'The LEAF Project, 2012',t:'Las dos torres parecen iguales. Mirá bien: en la foto de 2012 solo la de la derecha tiene reloj.',q:'Buscá otras dos diferencias entre un lado y el otro de la fachada.',f:'Observación de la foto de 2012.'},
-{id:'viaje',n:'Barco, tren y carreta',p:[13.2,5,-21],v:[17.4,-16.5],u:'',t:'Las piezas llegaron a Limón en 1892. De allí fueron en tren hasta Alajuela y en carretas de bueyes hasta Grecia. Se dice que trasladarlas costó más que el material.',q:'Sin tornillos perdidos ni piezas al revés: ¿cómo marcarías las placas para armar esto?',f:'La República, «Historia de la iglesia del cantón de Grecia de Alajuela». No hay foto de esta pista.'},
-{id:'nave',n:'Columnas delgadas',p:[6.1,8.6,-19.4],v:[0,-7.2],u:'',t:'El hierro aguanta mucho peso con poco grosor. Por eso las columnas pueden ser delgadas y desde casi cualquier banca se ve el altar.',q:'Pensá en las paredes de las Ruinas de Cartago, del mismo siglo. ¿Qué cambió?',f:'Observación de fotos. El número de columnas del dibujo es aproximado y no hay foto de esta pista.'},
-{id:'altar',n:'El altar blanco',p:[0,7.4,-48],v:[0,-38.4],oy:'35%',u:'https://commons.wikimedia.org/wiki/File:ALTAR_IN_THE_CATHEDRAL_AT_GRECIA,_COSTA_RICA.jpg',l:1,c:'Jerrye y Roy Klotz, 2009',t:'El altar es de mármol y termina en puntas, como una iglesia gótica en miniatura. Llama la atención: es piedra blanca dentro de un edificio de metal.',q:'¿Por qué no lo harían también de hierro?',f:'Observación de la foto de 2009.'},
-{id:'cafe',i:'fachada',n:'El café pagó el viaje',p:[0,2.6,24],v:[11.4,20.5],oy:'95%',u:'https://commons.wikimedia.org/wiki/File:Iglesia_de_La_Merced._Grecia.jpg',l:2,c:'The LEAF Project, 2012',t:'El café, la caña y el trigo hicieron crecer a Grecia en el siglo XIX. El café se vendía en Europa y de allá venían máquinas y hasta edificios en piezas. Quien tramitó la compra de esta iglesia exportaba café.',q:'¿Quién habrá puesto el dinero y quién habrá puesto el trabajo?',f:'La República y Wikipedia en inglés, «Grecia, Costa Rica».'}
-]});
+entrar:'Entrar a Grecia'
+});
 </script>
 </body></html>

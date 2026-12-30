@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Templo de San Isidro de Coronado | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Templo de San Isidro de Coronado, Vázquez de Coronado, Costa Rica. Acero alemán, carretas de bueyes y un cielo de madera que pidió el pueblo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="coronado-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
+<script type="module">
+import{recorrido}from'./recorrido.js';
+recorrido({id:'coronado',nombre:'Templo de San Isidro de Coronado',provincia:'san-jose',modelo:'./coronado-edificio.js',sombra:[0,-14,72],luz:[30,42,36],limites:[-30,30,-73,55],inicio:[7,24,0.2,0.32],
+pregunta:'¿Por qué esconder un esqueleto de acero?',
+intro:'Caminá por el templo de San Isidro Labrador, en Vázquez de Coronado. Empezá en el parque, subí las gradas, entrá y salí por el costado sur.',
+nota:'El exterior se dibujó con fotos de Jimena Murillo (2026) y Julián Monge-Nájera (2020). La planta sale de OpenStreetMap y el interior, de fotos de 2011 y 2014. Los muebles, los vitrales, la letra alfa del óculo norte y los árboles son una interpretación.',
+entrar:'Entrar a Coronado'
+});
+</script>
+</body></html>

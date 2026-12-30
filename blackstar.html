@@ -1,27 +1,20 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Black Star Line de Limón</title>
-<meta name="description" content="Recorrido 3D ilustrado por el Black Star Line de Limón, Costa Rica, como se veía en 2011. Seis pistas con pregunta y fuente.">
+<title>Black Star Line | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Black Star Line, Limón, Costa Rica. Caminá por el corredor y el salón del Liberty Hall antes del incendio de 2016.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="blackstar-figura.png">
 <link rel="stylesheet" href="recorrido.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
 </head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
 <script type="module">
-// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
 import{recorrido}from'./recorrido.js';
-recorrido({id:'blackstar',nombre:'Black Star Line de Limón',provincia:'limon',modelo:'./blackstar-edificio.js',sombra:[0,-2,46],limites:[-34,28,-15,17],inicio:[-29.5,12.6,-.9,.12],
+recorrido({id:'blackstar',nombre:'Black Star Line',provincia:'limon',modelo:'./blackstar-edificio.js',sombra:[0,-2,46],limites:[-34,28,-15,17],inicio:[-29.5,12.6,-0.9,0.12],
 pregunta:'¿Qué se quema cuando se quema una casa de todos?',
-intro:'Caminá por el Black Star Line, en el centro de Limón, como se veía en 2011, cinco años antes del incendio. Recorré el corredor, entrá al salón y buscá seis pistas.',
+intro:'Caminá por el Black Star Line, en el centro de Limón, como se veía en 2011, cinco años antes del incendio. Recorré el corredor y entrá al salón.',
 nota:'El exterior se dibujó con una foto de 2011. El largo sale de OpenStreetMap. El salón, el rótulo y los costados que no salen en la foto son una interpretación.',
-entrar:'Entrar a Limón',final:'Viste las seis pistas. Preguntá en Limón quién bailó, estudió o se casó en el Black Star Line.',
-pistas:[
-{id:'esquina',n:'Liberty Hall',p:[-20.6,6.2,1.6],v:[-29.6,11],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Mac_218.JPG',l:1,c:'Wuapinmon, 2011',t:'El edificio se levantó en 1922 para la rama limonense de la UNIA, la asociación que fundó Marcus Garvey. Se llamó Liberty Hall, Salón de la Libertad. Con los años la gente le puso Black Star Line.',q:'¿Qué libertades le faltaban en 1922 a la población afrodescendiente de Limón?',f:'La Nación, 2016, con datos de la escritora Yazmín Ross.'},
-{id:'estrella',n:'La estrella y el barco',p:[-15,2.3,.2],v:[-14.2,4.6],u:'',t:'La Black Star Line fue la compañía de barcos de la UNIA. Quería que personas negras de América y África comerciaran y viajaran en barcos propios. El rótulo del dibujo es inventado: usa los colores de la UNIA, rojo, negro y verde.',q:'¿Por qué una organización por los derechos quiso tener barcos?',f:'La Nación, 2016. No hay foto de esta pista.'},
-{id:'salon',n:'Un salón para todo',p:[-19.6,2.8,-7.5],v:[-9.6,-7.5],u:'',t:'Aquí hubo reuniones, clases, bailes, cultos y fiestas. El salón y la tarima se dibujaron para imaginar esas actividades. No se encontró una foto del interior.',q:'¿Dónde se reúne hoy la gente de tu comunidad?',f:'Semanario Universidad, declaraciones de Rina Cáceres, historiadora de la UCR. No hay foto de esta pista.'},
-{id:'corredor',i:'esquina',n:'Sombra para la calle',p:[0,4.4,2.6],v:[4.6,10.6],oy:'60%',u:'https://commons.wikimedia.org/wiki/File:Mac_218.JPG',l:1,c:'Wuapinmon, 2011',t:'El corredor da la vuelta a la esquina y arriba hay un balcón igual de largo. Encima de puertas y ventanas hay madera calada: deja pasar el aire y frena la lluvia.',q:'¿Qué partes del edificio trabajan contra el calor?',f:'Observación de la foto de 2011.'},
-{id:'incendio',n:'29 de abril de 2016',p:[12,6.4,.2],v:[14.6,11.4],oy:'35%',u:'https://commons.wikimedia.org/wiki/File:Lim%C3%B3n_-_The_Black_Star_Line_building_after_its_destruction_by_fire.jpg',c:'AndSalx95, 2016',t:'Un incendio destruyó el 92 % del edificio, que era patrimonio desde el año 2000. Un detalle poco conocido: lo que se quemó ya era una reconstrucción de los años noventa, hecha sobre el modelo de 1922.',q:'Si el edificio de 1922 ya no estaba, ¿qué fue lo que se perdió en 2016?',f:'La Nación, 2016, y AndSalx95 en Wikimedia Commons.'},
-{id:'volver',i:'incendio',n:'Volver a levantarlo',p:[-23.7,5,-7],v:[-30.4,-3],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Lim%C3%B3n_-_The_Black_Star_Line_building_after_its_destruction_by_fire.jpg',c:'AndSalx95, 2016',t:'En agosto de 2026 se anunció que el edificio reconstruido abriría en 2027. Revisá si ya abrió: puede que esta pista esté vieja cuando la leás.',q:'¿Un edificio hecho de nuevo puede guardar la memoria del anterior?',f:'Teletica, 31 de agosto de 2026.'}
-]});
+entrar:'Entrar a Limón'
+});
 </script>
 </body></html>

@@ -1,28 +1,20 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Ruinas de Ujarrás</title>
-<meta name="description" content="Recorrido 3D ilustrado por las Ruinas de Ujarrás, en Paraíso de Cartago, Costa Rica. Siete pistas con foto, pregunta y fuente.">
+<title>Ruinas de Ujarrás | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Ruinas de Ujarrás, Paraíso, Costa Rica. Caminá por el templo de un pueblo que se mudó entero.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="ujarras-figura.png">
 <link rel="stylesheet" href="recorrido.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
 </head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
 <script type="module">
-// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
 import{recorrido}from'./recorrido.js';
-recorrido({id:'ujarras',nombre:'Ruinas de Ujarrás',provincia:'cartago',modelo:'./ujarras-edificio.js',sombra:[0,-10,46],limites:[-24,24,-46,44],inicio:[0,40,0,.06],
+recorrido({id:'ujarras',nombre:'Ruinas de Ujarrás',provincia:'cartago',modelo:'./ujarras-edificio.js',sombra:[0,-10,46],limites:[-24,24,-46,44],inicio:[0,40,0,0.06],
 pregunta:'¿Qué queda cuando un pueblo entero se va?',
-intro:'Caminá por las Ruinas de Ujarrás, en Paraíso de Cartago. Cruzá el atrio, entrá al templo sin techo y buscá siete pistas.',
-nota:'Ilustración con fotos de Mario Roberto Durán Ortiz (2022). Las medidas se calcularon a partir de las fotos. Los muros bajos del atrio y los árboles son aproximados.',
-entrar:'Entrar a Ujarrás',final:'Viste las siete pistas. Paraíso guarda la otra mitad de esta historia: hacia allá se fue el pueblo.',
-pistas:[
-{id:'calicanto',n:'Piedra pegada con cal',p:[0,6.4,.3],v:[0,14],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Main_Facade_Colonial_Ruins_Church_Ujarras_02_2022_5358.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'El templo es de calicanto: piedras de río y ladrillos unidos con una mezcla de cal y arena. Se construyó entre 1686 y 1693.',q:'Mirá la pared de cerca. ¿Qué materiales reconocés?',f:'Ana Lucía Bonilla Soto, Revista Herencia 33(2), 2020, y observación de las fotos.'},
-{id:'rescate',n:'La romería de 1666',p:[0,2.2,.2],v:[2.6,5.6],oy:'55%',u:'https://commons.wikimedia.org/wiki/File:Colonial_Ruins_Church_Ujarras_02_2022_5363.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'En 1666 los piratas Mansvelt y Morgan entraron al país rumbo a Cartago y se devolvieron. La gente se lo agradeció a la Virgen del Rescate de Ujarrás. De ese año se cuenta la primera romería.',q:'El ataque fue en 1666 y este templo se empezó en 1686. ¿Dónde estaría la imagen entonces?',f:'Tradición recogida por la Revista Herencia 33(2), 2020.'},
-{id:'patrona',n:'La primera patrona',p:[0,1.4,-28.6],v:[0,-24.6],oy:'55%',i:'interior',u:'https://commons.wikimedia.org/wiki/File:Interior_Colonial_Ruins_Church_Ujarras_02_2022_5386.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'Antes de la Virgen de los Ángeles, la imagen más venerada del país fue la de Ujarrás. Se la recuerda como la primera patrona de Costa Rica. Estaba en este extremo del templo, donde iba el altar.',q:'¿Qué puede hacer que un país cambie de patrona?',f:'Revista Herencia 33(2), 2020. El sitio del altar es una interpretación del dibujo.'},
-{id:'mudejar',i:'interior',n:'Una mezcla de oficios',p:[-5.4,2.2,-14.7],v:[1.2,-12.2],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Interior_Colonial_Ruins_Church_Ujarras_02_2022_5386.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'Una tesis de la Universidad de Costa Rica estudia lo mudéjar en Ujarrás. Se llama así a la forma de construir que nació en España cuando artesanos de tradición musulmana trabajaron para cristianos.',q:'¿Quiénes habrán levantado estas paredes, tan lejos de España?',f:'Carlos Calderón Herrera, tesis sobre el mudéjar en Ujarrás, UCR, 2014.'},
-{id:'arco',n:'El arco que aguantó',p:[0,5.9,-22.5],v:[0,-16.5],oy:'40%',u:'https://commons.wikimedia.org/wiki/File:Rear_view_colonial_ruins_Ujarras_02_2022_4295.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'Este arco separaba la nave, donde estaba la gente, del espacio del altar. Las paredes son de piedra, pero el arco es de ladrillo. No tiene techo encima y sigue en pie.',q:'¿Por qué hacer el arco con ladrillos y no con piedras de río?',f:'Observación de las fotos.'},
-{id:'refuerzo',n:'Una pieza de este siglo',p:[8.9,4,-32.8],v:[14.5,-26.5],oy:'45%',u:'https://commons.wikimedia.org/wiki/File:Refuerzo_estructural_Ruinas_de_Ujarras_02_2022_5397.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'El puntal inclinado y las piezas de metal rojo son modernos. Sostienen los muros por si tiembla. En la foto, el círculo amarillo marca dónde el puntal se une a la pared vieja.',q:'¿Preferís que un arreglo se note o que se disimule? ¿Por qué?',f:'Fotos del refuerzo estructural, Wikimedia Commons, 2022.'},
-{id:'abandono',n:'El pueblo que se mudó',p:[-5.6,2.6,-9.5],v:[-14.2,-9.5],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Lateral_view_Ruins_Church_Ujarras_02_2022_5409.jpg',c:'Mario Roberto Durán Ortiz, 2022',t:'Hacia 1832 y 1833 la gente dejó Ujarrás y se fue a los Llanos de Santa Lucía, hoy Paraíso. Las fuentes no coinciden en la causa: unas hablan de una inundación y otras de fiebres.',q:'¿Qué documento buscarías para saber cuál versión tiene más respaldo?',f:'Lonely Planet (inundación) y explorecr.com (epidemias).'}
-]});
+intro:'Caminá por las Ruinas de Ujarrás, en Paraíso de Cartago. Cruzá el atrio y entrá al templo sin techo.',
+nota:'Ilustración con fotos de Mario Roberto Durán Ortiz (2022) y Jimena Murillo Murillo (2023). Las medidas se calcularon a partir de las fotos. Los muros bajos del atrio y los árboles son aproximados.',
+entrar:'Entrar a Ujarrás'
+});
 </script>
 </body></html>

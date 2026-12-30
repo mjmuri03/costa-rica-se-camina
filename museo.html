@@ -1,29 +1,20 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Museo Nacional, antiguo Cuartel Bellavista</title>
-<meta name="description" content="Recorrido 3D ilustrado por el Museo Nacional de Costa Rica, antiguo Cuartel Bellavista, en San José. Ocho pistas con pregunta y fuente.">
+<title>Museo Nacional, antiguo Cuartel Bellavista | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Museo Nacional, antiguo Cuartel Bellavista, San José, Costa Rica. Entrá por el jardín de mariposas y subí al patio de un cuartel que se quedó sin ejército.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="museo-figura.png">
 <link rel="stylesheet" href="recorrido.css">
 <script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
 </head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
 <script type="module">
-// Textos y pistas. n: título, t: explicación, q: pregunta, f: fuente, p: dónde está la pista, v: desde dónde se mira.
 import{recorrido}from'./recorrido.js';
-recorrido({id:'museo',nombre:'Museo Nacional, antiguo Cuartel Bellavista',provincia:'san-jose',modelo:'./museo-edificio.js',sombra:[0,-20,70],limites:[-42,42,-72,44],inicio:[0,38,0,.12],
+recorrido({id:'museo',nombre:'Museo Nacional, antiguo Cuartel Bellavista',provincia:'san-jose',modelo:'./museo-edificio.js',sombra:[0,-14,92],limites:[-59.4,59.4,-79,60],inicio:[-1,34,0,0.12],
 pregunta:'¿Qué se hace con un cuartel cuando ya no hay ejército?',
-intro:'Caminá por el antiguo Cuartel Bellavista, hoy Museo Nacional de Costa Rica. Subí desde la plaza, cruzá al patio, salí por atrás y buscá ocho pistas.',
-nota:'Ilustración con fotos de Mario Roberto Durán Ortiz (2019 y 2020), Antonio Solera (2010) y John Wolf (2009). El patio, las alas y los calabozos no siguen un plano: el reparto es aproximado.',
-entrar:'Entrar al cuartel',final:'Viste las ocho pistas. En el museo podés ver los calabozos y las marcas de bala de verdad.',
-pistas:[
-{id:'fachada',n:'Un cuartel con torres',p:[-6.6,11.6,2.8],v:[-6,27],oy:'45%',u:'https://commons.wikimedia.org/wiki/File:Fachada_Oeste_Museo_Nacional_CRI_07_2019_6625.jpg',c:'Mario Roberto Durán Ortiz, 2019',t:'El Cuartel Bellavista se empezó a construir en 1917. La obra se detuvo varios años y siguió en 1928, en el gobierno de Cleto González Víquez. Las fuentes no coinciden en cuándo paró: una dice 1919 y otra 1923.',q:'Torres, almenas y muros altos: ¿a quién querían impresionar?',f:'La Nación, «Historia militar de Costa Rica revive con los 100 años del Cuartel Bellavista», 2017, y ReVista, Harvard.'},
-{id:'escudo',i:'fachada',n:'El escudo azul',p:[-6.9,2.35,14],v:[-6.4,18.2],oy:'75%',u:'https://commons.wikimedia.org/wiki/File:Fachada_Oeste_Museo_Nacional_CRI_07_2019_6625.jpg',c:'Mario Roberto Durán Ortiz, 2019',t:'Este emblema azul y blanco es el Escudo Azul. Lo creó la Convención de La Haya de 1954 para señalar bienes culturales que no se deben atacar en una guerra.',q:'¿Qué tiene de particular ver esa señal en la pared de un antiguo cuartel?',f:'Convención de La Haya de 1954 y observación de las fotos.'},
-{id:'calabozo',n:'Los calabozos',p:[0,4.4,3.9],v:[0,7.3],u:'',t:'El museo conserva las celdas del cuartel. En sus paredes todavía se leen y se ven los grafitos que dejaron los presos. No están en este dibujo: solo se puso una puerta con barrotes.',q:'¿Qué puede contar una frase rayada en una pared que no cuenta un documento oficial?',f:'Museo Nacional de Costa Rica, folleto de visita, y ReVista, Harvard: «From Barracks to Museum». No hay foto de esta pista.'},
-{id:'mazo',n:'El mazazo',p:[-6.1,8.6,-15.6],v:[-5.4,-19.2],oy:'10%',u:'https://commons.wikimedia.org/wiki/File:Abolicion_Ejercito_Museo_Nacional_CRI_01_2020_4178.jpg',c:'Mario Roberto Durán Ortiz, 2020',t:'El 1 de diciembre de 1948 José Figueres golpeó una almena de este cuartel con un mazo de unos seis kilos. Así anunció que el ejército quedaba abolido. El mazo original se guarda en La Lucha y el museo muestra una réplica.',q:'¿Por qué romper una pared y no solo firmar un papel?',f:'Teletica, 3 de noviembre de 2025, y ReVista, Harvard. El panel del museo sitúa el golpe en el lado oeste del patio; el punto exacto del dibujo es aproximado.'},
-{id:'esferas',n:'Las esferas del Diquís',p:[9.5,7.8,-26],v:[5.2,-26.4],oy:'60%',u:'https://commons.wikimedia.org/wiki/File:Diquis_Stone_Spheres_Museo_Nacional_CRI_01_2020_4081.jpg',c:'Mario Roberto Durán Ortiz, 2020',t:'En los jardines hay esferas de piedra talladas por pueblos indígenas del sur del país, mucho antes de que existiera el cuartel. En 2014 la Unesco declaró Patrimonio Mundial cuatro sitios con esferas del Diquís.',q:'Las esferas salieron del lugar donde las hicieron. ¿Qué información se pierde con ese viaje?',f:'Museo Nacional de Costa Rica, folleto de visita, y lista del Patrimonio Mundial de la Unesco.'},
-{id:'balas',n:'Marcas de bala',p:[34,6.6,-58.8],v:[27.5,-60.2],oy:'55%',u:'https://commons.wikimedia.org/wiki/File:Cuartel_Bellavista_3.JPG',l:3,c:'Antonio Solera, 2010',t:'Las paredes del lado este tienen huecos de bala. Unas fuentes los atribuyen a la guerra civil de 1948 y al Cardonazo. Otra señala sobre todo al Cardonazo, un intento de golpe de abril de 1949 que dejó nueve personas muertas.',q:'El ejército se abolió en diciembre de 1948. ¿Quiénes pelearon aquí en abril de 1949?',f:'El Observador (las dos fechas) y Teletica, 3 de noviembre de 2025 (Cardonazo). Los huecos del dibujo no copian los reales.'},
-{id:'torreones',n:'Eran cuatro',p:[-33.8,12.8,-58.8],v:[-22,-61],oy:'45%',u:'https://commons.wikimedia.org/wiki/File:Cuartel_Bellavista_este.jpg',l:4,c:'John Wolf, 2009',t:'La muralla tenía cuatro torreones. Hoy solo quedan los dos del este, los que ves desde esta calle. Las dos torres redondas de la entrada son otras, más pequeñas.',q:'¿Qué se podía vigilar desde esta esquina, en la parte alta de San José?',f:'La Nación, Áncora, «La última fortaleza».'},
-{id:'comandantes',n:'La casa de los comandantes',p:[-41,7.6,-59],v:[-31.5,-69.5],oy:'50%',u:'https://commons.wikimedia.org/wiki/File:Casa_Comandantes_Museo_1.JPG',l:3,c:'Antonio Solera, 2010',t:'En estas casas vivieron el primer y el segundo comandante del ejército. Son de finales del siglo XIX y principios del XX, anteriores al cuartel.',q:'Compará la casa con el muro de al lado. ¿Cuál fue hecha para recibir visitas y cuál para que nadie entrara?',f:'Museo Nacional de Costa Rica, folleto de visita.'}
-]});
+intro:'Caminá por el antiguo Cuartel Bellavista, hoy Museo Nacional de Costa Rica. Entrá por el jardín de mariposas, subí al patio y salí por atrás.',
+nota:'Ilustración con fotos de Mario Roberto Durán Ortiz (2019 y 2020), Antonio Solera (2010) y John Wolf (2009). El reparto de las alas, el patio y el jardín sigue el plano que publica el Museo Nacional; el largo y el ancho salen de OpenStreetMap. Las salas no se dibujaron por dentro y la plaza está simplificada.',
+entrar:'Entrar al cuartel'
+});
 </script>
 </body></html>

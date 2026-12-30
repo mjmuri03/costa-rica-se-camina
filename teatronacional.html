@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Teatro Nacional de Costa Rica | Costa Rica se camina</title>
+<meta name="description" content="Recorrido 3D ilustrado: Teatro Nacional de Costa Rica, San José. Cruzá el vestíbulo, subí al foyer y parate en el escenario.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="teatronacional-figura.png">
+<link rel="stylesheet" href="recorrido.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./BufferGeometryUtils.js"}}</script>
+</head><body class="antes">
+<div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
+<script type="module">
+import{recorrido}from'./recorrido.js';
+recorrido({id:'teatronacional',nombre:'Teatro Nacional de Costa Rica',provincia:'san-jose',modelo:'./teatronacional-edificio.js',niveles:1,dentro:(x,z)=>Math.abs(x)<14&&z<-.6&&z>-52,sombra:[0,-14,64],luz:[-30,40,44],limites:[-44,43,-52,48],inicio:[-3.6,27,-.13,.17],
+pregunta:'¿Quién pagó el teatro más elegante del país?',
+intro:'Caminá por el Teatro Nacional, en San José. Cruzá el jardín y el vestíbulo, subí la escalinata hasta el foyer, asomate al palco alto y parate en el escenario.',
+nota:'El largo y el ancho salen de OpenStreetMap; las alturas y los adornos, de fotos libres de Mario Roberto Durán Ortiz (2019) y otras de Wikimedia Commons. El reparto de los cuartos, los costados y la parte de atrás son una interpretación. Las pinturas de los cielos no copian las originales.',
+entrar:'Entrar al teatro'
+});
+</script>
+</body></html>

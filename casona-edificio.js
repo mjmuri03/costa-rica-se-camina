@@ -1,4 +1,4 @@
-// La Casona de Santa Rosa, Guanacaste. Modelo ilustrado según la planta de OpenStreetMap y fotos de 1999.
+// La Casona de Santa Rosa, Guanacaste. Modelo ilustrado según la planta de OpenStreetMap y fotos de 1999. El lado del patio se corrigió con fotos de Jimena Murillo Murillo (2025).
 // x: a lo largo de la fachada (izquierda = noroeste). z: hacia quien mira la fachada. Metros.
 import * as T from 'three';
 import {mergeGeometries as une} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -16,7 +16,7 @@ export const terreno=(x,z)=>{
 export const suelo=(x,z)=>{
  if(x>=-9&&x<=12.8&&z>=-15.2&&z<=0)return PISO+.02;
  if(z>0&&z<=1.75){if(x>=-2.7&&x<=0)return PISO;if(x>0&&x<=4.7)return Math.max(terreno(x,z),PISO-(PISO-terreno(4.7,1))*x/4.7)}
- if(x>=-8.9&&x<=-6.3&&z<-15.2&&z>=-17.4)return mix(PISO,terreno(-7.6,-17.4),(-15.2-z)/2.2);
+ if(x>=-1.5&&x<=.7&&z<-15.2&&z>=-17.6)return mix(PISO,terreno(-.4,-17.6),(-15.2-z)/2.4);
  return terreno(x,z)};
 // Obstáculos: [x mín, x máx, z mín, z máx, bajo]. "bajo" no tapa la vista
 export const CAJAS=[],REDONDOS=[];
@@ -29,7 +29,7 @@ const mancha=(g,x,y,r,R,n=11)=>{g.beginPath();for(let i=0;i<=n;i++){const a=i/n*
 // tamaño en metros de cada dibujo: [ancho, alto]
 const TM={teja:[2.24,1.6],tabla:[4,2],tablav:[2,3],cal:[6,3],plinto:[7.27,3.6],piedra:[3,1.5],canto:[2.4,2.4],baldosa:[1.6,1.6],regla:[1,.5],barro:[3,1.5]};
 const TX={
- teja:()=>tela(512,366,(g,w,h)=>{const R=azar(7),C=['#a5533a','#8f4736','#b7633f','#7d4136','#9c4d38','#c67a4c','#87443a'];for(let f=0;f<4;f++)for(let i=0;i<8;i++){const x=i*64,y=f*h/4;g.fillStyle=C[Math.floor(R()*C.length)];g.fillRect(x,y,64,h/4+1);g.fillStyle='rgba(255,220,180,.2)';g.fillRect(x+14,y,15,h/4);g.fillStyle='rgba(50,20,15,.5)';g.fillRect(x+50,y,14,h/4);g.strokeStyle='#4e2a20';g.lineWidth=4;g.beginPath();g.moveTo(x,y+h/4-13);g.quadraticCurveTo(x+25,y+h/4+8,x+50,y+h/4-13);g.stroke()}}),
+ teja:()=>tela(512,366,(g,w,h)=>{const R=azar(7),C=['#8b4c39','#784034','#9a5a42','#683a30','#83483a','#a86c4c','#723f35'];for(let f=0;f<4;f++)for(let i=0;i<8;i++){const x=i*64,y=f*h/4;g.fillStyle=C[Math.floor(R()*C.length)];g.fillRect(x,y,64,h/4+1);g.fillStyle='rgba(255,220,180,.2)';g.fillRect(x+14,y,15,h/4);g.fillStyle='rgba(50,20,15,.5)';g.fillRect(x+50,y,14,h/4);g.strokeStyle='#4e2a20';g.lineWidth=4;g.beginPath();g.moveTo(x,y+h/4-13);g.quadraticCurveTo(x+25,y+h/4+8,x+50,y+h/4-13);g.stroke()}}),
  tabla:()=>tela(1024,512,(g,w,h)=>{const R=azar(11),C=['#7d5a44','#73513d','#86634b','#6a4a39'];for(let i=0;i<8;i++){const y=i*64;g.fillStyle=C[i%4];g.fillRect(0,y,w,64);g.strokeStyle='rgba(50,30,20,.35)';g.lineWidth=2;for(let k=0;k<4;k++){const q=y+10+R()*46,a=R()*w;g.beginPath();g.moveTo(a,q);g.bezierCurveTo(a+90,q-5,a+170,q+5,a+160+R()*170,q);g.stroke()}g.fillStyle='#3f2a1f';g.fillRect(0,y+60,w,4);g.fillRect((R()*w)|0,y,4,62)}}),
  tablav:()=>tela(512,768,(g,w,h)=>{const R=azar(5),C=['#74513d','#6a4938','#7e5a45','#624334'];for(let i=0;i<8;i++){const x=i*64;g.fillStyle=C[i%4];g.fillRect(x,0,64,h);g.strokeStyle='rgba(45,28,18,.35)';g.lineWidth=2;for(let k=0;k<4;k++){const q=x+8+R()*46,a=R()*h;g.beginPath();g.moveTo(q,a);g.lineTo(q+4,a+90+R()*150);g.stroke()}g.fillStyle='#3a271d';g.fillRect(x+60,0,4,h)}}),
  cal:()=>tela(1024,512,(g,w,h)=>{const R=azar(3);g.fillStyle='#fbf5e9';g.fillRect(0,0,w,h);for(let i=0;i<9;i++){g.fillStyle=i%2?'rgba(222,204,170,.5)':'rgba(255,255,255,.55)';mancha(g,60+R()*(w-120),h*.4+R()*h*.5,14+R()*30,R)}}),
@@ -42,7 +42,7 @@ const TX={
  barro:()=>tela(512,256,(g,w,h)=>{const R=azar(17);g.fillStyle='#c9ae86';g.fillRect(0,0,w,h);for(let i=0;i<16;i++){g.fillStyle=i%2?'rgba(150,118,80,.2)':'rgba(236,218,184,.3)';mancha(g,40+R()*(w-80),30+R()*(h-60),8+R()*18,R)}}),
  bandera:()=>tela(300,180,(g)=>{for(const[y,a,c]of[[0,30,'#1d3a7a'],[30,30,'#fbf6ea'],[60,60,'#c8252f'],[120,30,'#fbf6ea'],[150,30,'#1d3a7a']]){g.fillStyle=c;g.fillRect(0,y,300,a)}},0)
 };
-const K={po:0x5b4030,vi:0x6f503c,os:0x33231a,ne:0x2a2521,roca:0x82746a,roc2:0x6b5f57,grada:0xa99b86,teja:0xa5533a,tej2:0xc67a4c,tej3:0x874436,ve:0x86a558,vo:0x638647,vl:0xa9bd6b,tr:0x7a624c,hi:0x4c4a45,ba:0xc9ae86,cl:0xd9c39a,am:0xe6d2a6,me:0x8a8578};
+const K={po:0x5b4030,vi:0x6f503c,os:0x33231a,ne:0x2a2521,roca:0x82746a,roc2:0x6b5f57,grada:0xa99b86,teja:0x8b4c39,tej2:0xa86c4c,tej3:0x6f3d32,ve:0x86a558,vo:0x638647,vl:0xa9bd6b,tr:0x7a624c,hi:0x4c4a45,ba:0xc9ae86,cl:0xd9c39a,am:0xe6d2a6,me:0x8a8578};
 
 export function construye(){
 /* ---------- taller de piezas ---------- */
@@ -112,7 +112,7 @@ en(-1.9,PISO,-.24,2.0,()=>{box(.5,.1,0,1,.06,.06,K.vi);box(.5,.76,0,1,.07,.07,K.
 box((H0+H1)/2,PISO+2.12,-.22,H1-H0-.2,.17,.17,K.po);
 for(const[x,zs]of[[-8.75,[-3.6,-7.2,-10.8,-14.95]],[12.55,[-3.6,-7.2,-10.8,-14.95]]]){for(const z of zs)horcon(x,z,PISO,2.12,'z');box(x,PISO+2.12,-7.6,.17,.17,14.8,K.po);let a=-.3;for(const z of zs){baranda(x,a-.05,x,z+.1,PISO);a=z}}
 for(const x of[-5.6,-2,1.6,5.2])horcon(x,-14.95,PISO,2.12);box(1.9,PISO+2.12,-14.95,21.2,.17,.17,K.po);
-baranda(-5.5,-14.95,-2.1,-14.95,PISO);baranda(-1.9,-14.95,1.5,-14.95,PISO);baranda(1.7,-14.95,5.1,-14.95,PISO);baranda(5.3,-14.95,6.3,-14.95,PISO);baranda(-6.2,-14.95,-5.7,-14.95,PISO);baranda(10.2,-14.95,12.45,-14.95,PISO);
+baranda(-5.5,-14.95,-2.1,-14.95,PISO);baranda(-1.9,-14.95,-1.55,-14.95,PISO);baranda(.75,-14.95,1.5,-14.95,PISO);baranda(1.7,-14.95,5.1,-14.95,PISO);baranda(5.3,-14.95,6.3,-14.95,PISO);baranda(-8.65,-14.95,-5.7,-14.95,PISO);baranda(10.2,-14.95,12.45,-14.95,PISO);
 /* cuartos encalados */
 {const y=PISO,t=6.36,A=-6.2,Z=10.4,F=-3.2,D=-12.2,m={marco:.11};
  muro('x',F-.2,A,Z,y,t,.4,'cal',[[-4.75,-3.45,y+.75,y+2,'r'],[-1.95,-1,y+.35,y+2.1,'r'],[2.75,3.95,y,y+2.15,''],[7.1,8.2,y+.7,y+1.95,'r']],m);
@@ -137,7 +137,9 @@ baranda(-5.5,-14.95,-2.1,-14.95,PISO);baranda(-1.9,-14.95,1.5,-14.95,PISO);baran
  const cara=(z,d)=>{const g=new T.BufferGeometry(),P=[[a,y],[b,y],[b,al],[-2.4,p],[a,al]],v=[],u=[],N=[];for(const[i,j,k]of[[0,1,2],[0,2,4],[2,3,4]])for(const q of[i,j,k]){v.push(P[q][0],P[q][1],z);u.push(P[q][0]/4,P[q][1]/2);N.push(0,0,d)}g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));pone(g,'tabla')};
  cara(zf,1);cara(zb,-1);
  cajat(a-.05,y,zb,a+.05,al,zf,'tabla');cajat(b-.05,y,zb,b+.05,al,zf,'tabla');
- for(const[z,d]of[[zf,1],[zb,-1]]){const arc=new T.Shape();arc.moveTo(-.5,0);arc.lineTo(.5,0);arc.lineTo(.5,1.5);arc.quadraticCurveTo(0,1.78,-.5,1.5);arc.closePath();const g=new T.ShapeGeometry(arc,8);put(at(g,-2.4,y,z+d*.03),K.ne,0);for(const s of[-.55,.55])box(-2.4+s,y,z+d*.04,.1,1.55,.08,K.po);for(const s of[-1.75,1.75]){box(-2.4+s,y+.55,z+d*.03,.85,.8,.03,K.ne,0);box(-2.4+s,y+1.35,z+d*.05,1,.08,.08,K.po);box(-2.4+s,y+.48,z+d*.05,1,.07,.08,K.po)}}
+ // hacia el patio: cuatro arcos con celosía
+ for(let i=0;i<4;i++){const x=-2.4+(i-1.5)*1.12,h=new T.Shape();h.moveTo(-.4,0);h.lineTo(.4,0);h.lineTo(.4,1.05);h.absarc(0,1.05,.4,0,Math.PI);h.closePath();const g=new T.ShapeGeometry(h,10);put(at(g,x,y+.1,zb-.03),0x2a1c15,0);for(let k=0;k<9;k++)box(x,y+.18+k*.12,zb-.05,.74*(k>7?.8:1),.045,.04,0x7a4a33,0);for(const s of[-.45,.45])box(x+s,y+.05,zb-.06,.09,1.15,.08,K.po);const m=new T.TorusGeometry(.45,.045,5,12,Math.PI);put(at(m,x,y+1.15,zb-.06),K.po,0)}
+ for(const[z,d]of[[zf,1]]){const arc=new T.Shape();arc.moveTo(-.5,0);arc.lineTo(.5,0);arc.lineTo(.5,1.5);arc.quadraticCurveTo(0,1.78,-.5,1.5);arc.closePath();const g=new T.ShapeGeometry(arc,8);put(at(g,-2.4,y,z+d*.03),K.ne,0);for(const s of[-.55,.55])box(-2.4+s,y,z+d*.04,.1,1.55,.08,K.po);for(const s of[-1.75,1.75]){box(-2.4+s,y+.55,z+d*.03,.85,.8,.03,K.ne,0);box(-2.4+s,y+1.35,z+d*.05,1,.08,.08,K.po);box(-2.4+s,y+.48,z+d*.05,1,.07,.08,K.po)}}
  baranda(-5.35,.1,.45,.1,y+.05,.84,0);baranda(-5.35,-1.8,-5.35,.1,y+.05,.84,0);baranda(.45,-1.8,.45,.1,y+.05,.84,0);baranda(-5.35,-15,.45,-15,y+.05,.84,0);
  for(const x of[-5.35,.45]){box(x,y,.1,.13,1.6,.13,K.po);box(x,y,-15,.13,1.6,.13,K.po)}
  // techo a dos aguas con guardamalleta
@@ -151,7 +153,9 @@ baranda(-5.5,-14.95,-2.1,-14.95,PISO);baranda(-1.9,-14.95,1.5,-14.95,PISO);baran
  faldon([[b,h,d],[a,h,d],[L0,c,m],[R0,c,m]]);
  cumbre([0,c+.04,m],[R0,c+.04,m]);cumbre([b,h+.04,f],[R0,c+.04,m]);cumbre([b,h+.04,d],[R0,c+.04,m]);cumbre([a,h+.04,f],[-5.6,h+.04+k*3.85,f-3.85]);cumbre([a,h+.04,d],[-6,h+.04+k*3.45,d+3.45]);}
 /* gradas al patio */
-gradas(6,-8.9,-6.3,-15.2,-17.2,terreno(-7.6,-17.4),PISO,'z',K.grada,1);
+gradas(8,-1.5,.7,-15.2,-17.6,terreno(-.4,-17.6),PISO,'z',0x8d8272,1);
+// contrafuerte encalado de dos cuerpos en la esquina del patio
+{const y=terreno(H0,HF)-.5,cuerpo=(w0,w1,y0,y1)=>{const g=new T.CylinderGeometry(w1/Math.SQRT2,w0/Math.SQRT2,y1-y0,4);g.rotateY(Math.PI/4);put(at(g,H0+.35,(y0+y1)/2,HF+.3),0xf6efe0)};cuerpo(2.3,1.9,y,y+1.35);cuerpo(1.75,1.35,y+1.35,PISO-.12);cho(H0-.75,H0+1.4,HF-.8,HF+.4,1)}
 
 /* ---------- alas de madera alrededor del patio ---------- */
 const Q=1.5,QE=4.12,QC=5.62;
