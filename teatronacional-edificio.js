@@ -2,6 +2,8 @@
 // La fachada mira a +z (oeste). El reparto de adentro es una interpretación a partir de las fotos. Metros.
 import {T,taller,DIB,K,azar,mix,tela} from './taller.js';
 const P=.6,L1=5.7,F2=6.1,HC=12.2,ORO=0xc99a3a,OR2=0xe0bd68,MB=0xe9e4d8,HI=0x2b2b2a,PI=0xb79b6b,P2=0x9c8156,GR=0x857b6c,EST=0xe4ded0,CRE=0xd9ccb0,NEG=0x2f2a26,RO=0x7c2b2b;
+// Pintura de la sala: versión ilustrada de «Alegoría a las artes», firmada por R. Fontana en 1897 (dominio público).
+const CIELO=await new T.ImageLoader().loadAsync('./teatronacional-cielo.jpg').catch(()=>null);
 export function construye(){
 const marmol=(b,v)=>()=>tela(512,512,(g,W,H)=>{const R=azar(21);g.fillStyle=b;g.fillRect(0,0,W,H);for(let i=0;i<34;i++){g.strokeStyle=v;g.globalAlpha=.16+R()*.4;g.lineWidth=1+R()*7;let x=R()*W,y=R()*H;g.beginPath();g.moveTo(x,y);for(let k=0;k<5;k++){x+=(R()-.35)*70;y+=30+R()*50;g.lineTo(x,y)}g.stroke()}g.globalAlpha=1});
 const t=taller({terreno:()=>0,dib:{
@@ -21,7 +23,7 @@ const t=taller({terreno:()=>0,dib:{
  tablon:DIB.tablas(['#6a5642','#5f4c3a','#74604a'],0,4,2,12,'#3a2c20'),
  parq:DIB.tablas(['#a5713f','#96642f','#b07d49'],0,3,1.5,10,'#6d4522'),
  zin:DIB.zinc('#8f3d38','#74302c')}});
-const{en,box,caja,cil,esf,torno,palo,viga,roca,muro,faldon,gradas,piso,rampa,pisof,ext,hueco,mueveF,forma,cho,red,nivel,put,at,letrero}=t;
+const{en,mueve,box,caja,cil,esf,torno,palo,viga,roca,muro,faldon,gradas,piso,rampa,pisof,ext,hueco,mueveF,forma,cho,red,nivel,put,at,letrero}=t;
 const pl=(id,x,y,z,w,h,ry=0)=>{const g=new T.PlaneGeometry(w,h);g.rotateY(ry);t.pone(at(g,x,y+h/2,z),id,0)};
 const hoja=(x,y,l,a,c=OR2,z=.07)=>{const g=new T.CircleGeometry(1,7);g.scale(l*.26,l/2,1);g.translate(0,l/2,0);g.rotateZ(a);put(at(g,x,y,z),c,0)};
 const ramo=(x,y,r=.3,c=OR2,z=.07)=>{for(let i=0;i<7;i++)hoja(x,y,r,(i-3)*.42,i%2?ORO:c,z);esf(x,y,z,r*.22,c,[1,1,.6],7)};
@@ -209,12 +211,40 @@ nivel(4.6,30,()=>{pasea(RI-.05,.42,(x,z)=>red(x,z,.2));pasea(RE+.15,.42,(x,z)=>{
 for(const s of[-1,1]){caja(s>0?1.35:-2.6,T2,-20.0,s>0?2.6:-1.35,TC,-19.3,'gri')}
 // sillas del palco alto
 pasea(9.7,.95,(x,z,a)=>{if(Math.abs(x)<2.2&&z>CZ)return;nivel(4.6,30,()=>en(x,T2,z,a,()=>{box(0,.4,0,.42,.07,.42,0x7a2a2c,0);box(0,.45,-.2,.42,.5,.05,0x7a2a2c);for(const p of[-.17,.17])for(const q of[-.17,.17])box(p,0,q,.035,.4,.035,ORO,0);red(0,0,.14)}))});
-// cielo de la sala: casetones y pintura redonda
-caja(-RE-.3,TC+1.25,ZP,RE+.3,TC+1.35,-19.2,'oli',0);banda(6.6,RE+.3,TC,.3,'oli',ZP);banda(RI-.9,RI-.65,TC-.12,.2,ORO);banda(6.45,6.75,TC-.1,.55,ORO);banda(6.2,6.5,TC+.3,.95,CRE);
-pasea(7.6,1.55,(x,z,a)=>en(x,TC-.03,z,a,()=>{box(0,0,0,.12,.1,1.7,ORO,0);en(.78,0,0,0,()=>{esf(0,-.02,0,.2,OR2,[1,.4,1],8)})}));
-{t.D.cielo=[13,16,()=>nube(11,1536,1536)];const s=new T.Shape(),z=-(ZP-CZ);s.moveTo(6.4,z);s.lineTo(6.4,0);for(let i=1;i<=40;i++){const a=Math.PI*i/40;s.lineTo(Math.cos(a)*6.4,-Math.sin(a)*6.4)}s.lineTo(-6.4,z);s.closePath();const g=new T.ShapeGeometry(s);const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(u.getX(i)+6.4)/12.8,(u.getY(i)+6.4)/14.4);g.rotateX(-Math.PI/2);t.pone(at(g,0,TC+1.2,CZ),'cielo',0)}
-// lámpara central de anillos
-{const y=TC+.55,z=CZ-.8;for(const[r,h,n]of[[1.9,0,26],[1.45,-.22,20],[1.0,-.42,14],[.5,-.58,8]]){const g=new T.TorusGeometry(r,.07,6,36);g.rotateX(Math.PI/2);put(at(g,0,y+h,z),ORO);for(let i=0;i<n;i++){const a=i/n*6.283+r;esf(Math.cos(a)*r,y+h-.12,z+Math.sin(a)*r,.1,0xfff3cf,[1,1.2,1],7);if(i%2)palo([Math.cos(a)*r,y+h,z+Math.sin(a)*r],[Math.cos(a)*(r-.42),y+h-.18,z+Math.sin(a)*(r-.42)],.025,OR2,.02,4)}}torno([[.1,-.9],[.3,-.6],[.12,0],[.1,.8]],0,y,z,ORO,12)}
+// cielo de la sala: pintura redonda, corona con ménsulas y casetones
+{const RP=5.35,RC=6.62,YP=TC+.78,VC=0x76825c,V2=0x65714d,CD=0xcdbf9f;
+ const techo=(x,z,a,f)=>mueve(new T.Matrix4().makeRotationY(a).multiply(new T.Matrix4().makeRotationX(Math.PI/2)).setPosition(x,TC,z),f);// dentro: y hacia afuera, z hacia abajo
+ // plano con el hueco redondo
+ {const o=new T.Shape(),q=RE+.3,z=-(ZP-CZ);o.moveTo(q,z);o.lineTo(q,0);for(let i=1;i<=40;i++){const a=Math.PI*i/40;o.lineTo(Math.cos(a)*q,-Math.sin(a)*q)}o.lineTo(-q,z);o.closePath();const h=new T.Path();h.absarc(0,0,RC,0,Math.PI*2);o.holes.push(h);const g=new T.ExtrudeGeometry(o,{depth:.2,bevelEnabled:false,curveSegments:64});g.rotateX(-Math.PI/2);put(at(g,0,TC,CZ),VC,0)}
+ caja(-RE-.3,TC+1.25,ZP,RE+.3,TC+1.35,-19.2,'oli',0);
+ // la pintura, con sus propios colores
+ {const g=new T.CircleGeometry(RP+.05,72);g.rotateX(Math.PI/2);g.translate(0,YP,CZ);const m=new T.Mesh(g,new T.MeshBasicMaterial({map:CIELO?tela(2048,2048,(c,W,H)=>c.drawImage(CIELO,0,0,W,H),0):nube(11,1024,1024),color:0xf4f1ea,side:T.DoubleSide}));t.G.add(m)}
+ const aro=(P,c,ln=0)=>torno(P,0,TC,CZ,c,72,ln);
+ aro([[RC,0],[RC-.18,.12],[6.0,.5],[RP+.18,.76]],V2);// corona verde inclinada
+ aro([[RP+.2,.8],[RP+.2,.66],[RP+.1,.62],[RP-.02,.66],[RP-.04,.8]],CD);aro([[RP+.02,.65],[RP-.05,.69],[RP-.06,.79]],0xf0cf7a);
+ aro([[6.12,.46],[6.12,.36],[6.0,.36],[5.94,.44],[5.94,.54]],CD);aro([[6.02,.35],[5.98,.34],[5.96,.42]],ORO);
+ aro([[RC+.28,.02],[RC+.28,-.1],[RC+.18,-.16],[RC,-.14],[RC-.1,-.04],[RC-.1,.1]],CD);aro([[RC+.3,-.02],[RC+.34,-.07],[RC+.3,-.12]],ORO);aro([[RC+.1,-.15],[RC+.06,-.19],[RC,-.15]],ORO);
+ for(let i=0;i<112;i++){const a=i/112*6.2832;esf(Math.cos(a)*(RP+.13),TC+.63,CZ+Math.sin(a)*(RP+.13),.045,OR2,[1,.6,1],5)}
+ for(let i=0;i<28;i++){const a=(i+.5)/28*6.2832,c=Math.cos(a),q=Math.sin(a),p=(r,y)=>[c*r,TC+y,CZ+q*r];// ménsulas estriadas
+  viga(p(RC-.02,-.07),p(RP+.02,.6),.36,.16,CD);for(const s of[-.1,0,.1])viga([c*(RC-.05)-q*s,TC-.16,CZ+q*(RC-.05)+c*s],[c*(RP+.1)-q*s,TC+.5,CZ+q*(RP+.1)+c*s],.035,.03,ORO,0);
+  const g=new T.CylinderGeometry(.21,.21,.12,14);put(at(g,...p(RP-.04,.6)),CD);{const h=new T.TorusGeometry(.13,.03,5,14);h.rotateX(Math.PI/2);put(at(h,...p(RP-.04,.53)),ORO,0)}esf(...p(RP-.04,.53),.07,OR2,[1,.6,1],7);esf(...p(RC+.1,-.2),.12,ORO,[1,.8,1],8)}
+ // casetón: marco crema, fondo verde y rosetón dorado con hojas
+ const caso=(w0,w1,h)=>{const m=(k)=>[[-w0/2+k,-h/2+k],[w0/2-k,-h/2+k],[w1/2-k,h/2-k],[-w1/2+k,h/2-k]];const f=forma(m(.05));f.holes.push(new T.Path(m(.13).map(q=>new T.Vector2(...q))));ext(f,.05,0,0,0,CD);ext(forma(m(.13)),.012,0,0,0,V2,0);
+  ramo(0,.02,.34,OR2,.07);for(let i=0;i<5;i++)hoja(0,-.03,.26,Math.PI+(i-2)*.5,ORO,.06);esf(0,0,.08,.12,OR2,[1,1,.6],9);for(const s of[-1,1])for(const q of[-1,1]){const x=s*((q<0?w0:w1)/2-.27),y=q*(h/2-.27);hoja(x,y,.2,-s*(q>0?.8:2.3),ORO,.05);hoja(x,y,.2,-s*(q>0?1.7:1.5),OR2,.05)}};
+ const sep=(l)=>{box(0,-l/2,.06,.2,l,.12,CD);for(let i=0;i<6;i++)esf(0,-l/2+(i+.5)*l/6,.13,.05,OR2,[1,1,.6],6)};
+ const r0=RC+.36,r1=RI-.12,rm=(r0+r1)/2,h=r1-r0,n=15;for(let i=0;i<n;i++){const a=Math.PI*(i+.5)/n,w=Math.PI/n;techo(Math.cos(a)*rm,CZ+Math.sin(a)*rm,Math.PI/2-a,()=>caso(r0*w-.2,r1*w-.2,h))}
+ for(let i=0;i<=n;i++){const a=Math.PI*i/n;techo(Math.cos(a)*rm,CZ+Math.sin(a)*rm,Math.PI/2-a,()=>sep(h))}
+ for(const s of[-1,1]){const L=CZ-ZP-.25,k=5,w=L/k;for(let i=0;i<k;i++){const z=CZ-(i+.5)*w;techo(s*rm,z,s*Math.PI/2,()=>caso(w-.2,w-.2,h));techo(s*rm,z-w/2,s*Math.PI/2,()=>sep(h))}
+  // enjutas de las esquinas, junto a la boca del escenario
+  const c=[[6.72,-L],[6.72,-2.3]],R0=7.12;for(let i=0;i<=10;i++){const a=mix(.33,1.23,i/10);c.push([Math.cos(a)*R0,-Math.sin(a)*R0])}c.push([2.38,-L]);const P=c.map(q=>[q[0]*s,q[1]]),cx=5.6*s,cy=-L+1.1,D=P.map(q=>[mix(q[0],cx,.09),mix(q[1],cy,.09)]);techo(0,CZ,0,()=>{const f=forma(P);f.holes.push(new T.Path(D.map(q=>new T.Vector2(...q))));ext(f,.07,0,0,0,CD);ext(forma(D),.015,0,0,0,V2,0);ramo(cx,cy-.1,.62,OR2,.08);for(let i=0;i<5;i++)hoja(cx,cy-.1,.42,Math.PI+(i-2)*.5,ORO,.06)})}
+ // cornisa dorada sobre las columnas
+ banda(RI-.12,RI+.12,TC-.14,.16,CD,ZP,1);banda(RI-.18,RI-.1,TC-.1,.07,ORO,ZP,0);
+}
+// lámpara: canasta de hojas doradas con globos de luz
+{const z=CZ,y=TC+.6,F=[[1.86,-.28,26],[1.62,-.62,22],[1.24,-.9,16],[.8,-1.08,11],[.38,-1.18,6]];torno([[2.05,.16],[2.1,.05],[1.95,-.02],[1.8,.06],[1.8,.16]],0,y,z,ORO,40);
+ for(let i=0;i<12;i++){const a=i/12*6.2832,c=Math.cos(a),q=Math.sin(a);let p=[c*1.95,y,z+q*1.95];for(const[r,h]of[...F,[.05,-1.22]]){const v=[c*r,y+h,z+q*r];palo(p,v,.045,OR2,.04,5);p=v}}
+ for(const[r,h,n]of F){const g=new T.TorusGeometry(r,.035,5,40);g.rotateX(Math.PI/2);put(at(g,0,y+h,z),ORO,0);for(let i=0;i<n;i++){const a=(i+.5)/n*6.2832+r,c=Math.cos(a),q=Math.sin(a);esf(c*r,y+h-.09,z+q*r,.1,0xfffbe8,[1,1,1],8);for(const s of[-1,1]){const g=new T.CircleGeometry(1,8);g.scale(.075,.2,1);g.translate(0,.16,0);g.rotateZ(s*.75);g.rotateX(Math.PI/2-.5);g.rotateY(Math.PI/2-a);put(at(g,c*r,y+h-.01,z+q*r),i%2?0xf0e3bd:0xdcc48a,0)}}}
+ esf(0,y-1.3,z,.17,0xfffbe8,[1,1,1],10);torno([[0,-1.5],[.09,-1.44],[.04,-1.36]],0,y,z,ORO,8)}
 /* boca del escenario */
 const ES=P+1.1,ZE=ZP-.5;
 en(0,0,ZP-.25,0,()=>{muro(-11.2,11.2,P,TC+1.3,.5,'oli',[{x:0,y:ES,w:11.4,h:7.3,k:'bajo',m:0,pasa:1}],{m:0,sin:1});for(const s of[-1,1]){cho(s*5.75,s*11.2,-.25,.25);box(s*6.0,ES,.3,.5,6.2,.16,ORO);box(s*6.0,ES,.4,.24,6.1,.06,CRE,0);for(let i=0;i<7;i++)ramo(s*6,ES+.5+i*.85,.36,OR2,.45);
