@@ -57,4 +57,35 @@ body.antes :is(.punto,#palanca){display:none}.punto.si::before{border-color:var(
 @media(pointer:coarse){#palanca{display:block}}
 #aviso{position:fixed;left:16px;right:16px;width:fit-content;margin-inline:auto;bottom:26px;background:var(--tinta);color:var(--papel);padding:10px 16px;border-radius:4px;font-size:15px;max-width:calc(100vw - 32px);text-align:center;z-index:3;opacity:0;transition:opacity .4s;pointer-events:none}#aviso.ve{opacity:1}
 @media(pointer:coarse){#aviso{bottom:156px}}
+/* obras de arte */
+#verobras{white-space:nowrap;background:var(--azul);color:#fff}
+#cartela{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100vw - 32px));background:var(--papel);color:var(--tinta);text-align:left;padding:12px 18px 10px;border-radius:3px;box-shadow:0 4px 18px rgba(20,12,4,.4);z-index:3;font-family:Karla,system-ui,sans-serif;font-size:15px;line-height:1.35}
+#cartela b{display:block;font:600 19px/1.15 "Josefin Sans",sans-serif}#cartela span{display:block}#cartela em{display:block;font-style:normal;font-weight:600;color:var(--azul);text-decoration:underline;text-underline-offset:3px;margin-top:3px}
+#lista,#obra{position:fixed;right:12px;width:min(390px,calc(100vw - 24px));background:var(--papel);border-radius:4px;box-shadow:0 10px 40px rgba(20,12,4,.4);z-index:4;overflow:auto;overscroll-behavior:contain;visibility:hidden;transition:transform .3s,visibility .3s}
+#lista{top:68px;bottom:12px;padding:0 20px 20px;transform:translateX(110%)}#obra{bottom:12px;max-height:calc(100% - 84px);padding:20px 20px 0;transform:translateY(110%)}
+:is(#lista,#obra).abre{transform:none;visibility:visible}:is(#lista,#obra) h2:focus{outline:none;box-shadow:none}
+#lista .cab{position:sticky;top:0;background:var(--papel);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px}#lista h2,#obra h2{font-size:27px;line-height:1.05;font-weight:700;margin:0}#lista p{margin:0 0 6px}
+#lista h3{font:600 19px/1.2 "Josefin Sans",sans-serif;margin:22px 0 4px;color:var(--azul)}#lista ul{list-style:none;margin:0;padding:0}
+#lista li button{display:block;width:100%;text-align:left;padding:9px 0 8px;border-top:1px solid var(--linea);font:15px/1.35 Karla,system-ui,sans-serif}#lista li b{display:block;font-size:16px;font-weight:600}#lista li span{color:#6a5638}#lista li button:hover b{text-decoration:underline;text-underline-offset:3px}
+#lista li button:focus-visible,#obra .b:focus-visible,#lista .b:focus-visible{outline:3px solid var(--azul);outline-offset:1px;box-shadow:none}
+#obra dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0;font-size:15px;line-height:1.4}#obra dt{color:#6a5638}#obra dd{margin:0;font-weight:600}
+#obra p{margin:0 0 12px;font-size:15px}#obra .nota{font-size:16px}#obra .como{border-top:1px solid var(--linea);padding-top:12px}#lista .fte,#obra .fte{font-size:14px;line-height:1.4;color:#6a5638}#lista .fte{margin-top:20px}#lista a,#obra a{color:var(--azul)}
+#obra .fila{justify-content:space-between;position:sticky;bottom:0;background:var(--papel);padding:10px 0 16px}#irobra{background:var(--azul);color:#fff}
+@media(pointer:coarse){#cartela{bottom:156px}}
+@media(max-width:620px){#obra{right:0;left:0;bottom:0;width:100%;max-height:56%;border-radius:10px 10px 0 0}#obra h2{font-size:23px}#lista{top:116px}}
+/* rutas, fichas numeradas y créditos */
+#entraruta{display:block;margin-top:12px;background:none;color:#fff;border:2px solid #fff;border-radius:4px;font-size:19px;font-weight:600;padding:12px 24px 8px;min-height:50px}#entraruta:hover{background:rgba(255,255,255,.16)}
+.pl{position:fixed;right:12px;top:68px;bottom:12px;width:min(410px,calc(100vw - 24px));background:var(--papel);border-radius:4px;box-shadow:0 10px 40px rgba(20,12,4,.4);z-index:4;overflow:auto;overscroll-behavior:contain;padding:0 20px 20px;transform:translateX(110%);visibility:hidden;transition:transform .3s,visibility .3s}.pl.abre{transform:none;visibility:visible}
+.pl .cab{position:sticky;top:0;background:var(--papel);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px}.pl h2{font-size:27px;line-height:1.05;font-weight:700;margin:0}.pl h2:focus{outline:none;box-shadow:none}.pl p{margin:0 0 14px}
+.ruta{display:block;width:100%;text-align:left;background:var(--f);border-left:8px solid var(--c);padding:13px 16px 11px;margin:0 0 12px;font:16px/1.35 Karla,system-ui,sans-serif}.ruta b{display:block;font:600 20px/1.15 "Josefin Sans",sans-serif;color:var(--c);margin-bottom:3px}.ruta span{display:block}.ruta em{display:block;font-style:normal;font-weight:600;color:var(--c)}.ruta:hover b{text-decoration:underline;text-underline-offset:3px}
+.lk{padding:10px 0;font:600 16px Karla,system-ui,sans-serif;color:var(--azul);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+#cred h3{font:600 19px/1.2 "Josefin Sans",sans-serif;color:var(--azul);margin:20px 0 6px}#cred ul{list-style:none;margin:0;padding:0}#cred li{font-size:15px;line-height:1.45;margin:0 0 10px;overflow-wrap:anywhere}#cred a{color:var(--azul)}
+#ficha.nueva{width:min(430px,calc(100vw - 24px))}#ficha.nueva h2{color:var(--c)}#ficha.nueva :is(.preg,.fte){display:none}#ficha .tc{color:var(--c)}
+#ficha blockquote{margin:0 0 12px;padding:2px 0 2px 14px;border-left:3px solid var(--c);font-size:15px;line-height:1.45}#ficha blockquote p{margin:0 0 5px}#ficha cite{font-style:normal;font-size:13.5px;color:#6a5638}
+#ficha .docs{display:flex;flex-wrap:wrap;gap:4px 18px}#ficha .docs a{color:var(--azul);font-weight:600;padding:5px 0}
+#ficha details{border:2px solid var(--c);background:var(--f);margin:0 0 14px}#ficha summary{background:var(--c);color:#fff;padding:11px 14px 8px;font:600 18px/1.2 "Josefin Sans",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:40px}#ficha summary::-webkit-details-marker{display:none}#ficha summary span{text-decoration:underline;text-underline-offset:3px;font-size:16px}#ficha details[open] summary span{display:none}#ficha details div{padding:12px 14px 2px;font-size:16px}
+#ficha h3{font:600 19px/1.2 "Josefin Sans",sans-serif;margin:4px 0 6px}#ficha .cuerpo ul{margin:0 0 12px;padding-left:20px}#ficha .cuerpo li{margin-bottom:6px;font-weight:600}#ficha .pal{font-size:15px;border-top:1px solid var(--linea);padding-top:10px}#ficha.nueva #sig{background:var(--c)!important}
+:is(.pl,#ficha) :is(button,a,summary):focus-visible{outline:3px solid var(--azul);outline-offset:2px;box-shadow:none}
+@media(max-width:620px){.pl{top:116px}#ficha.nueva{width:100%}}
+#entrada{overflow:auto}:is(#lista,#obra,.pl).abre{transition:transform .3s,visibility 0s}
 [hidden]{display:none!important}
