@@ -10,11 +10,14 @@
 <div id="arriba"><a class="b" id="inicio" href="index.html"><span>Volver al inicio</span></a></div>
 <script type="module">
 import{recorrido}from'./recorrido.js';
-recorrido({id:'casona',nombre:'Casona de Santa Rosa',provincia:'guanacaste',modelo:'./casona-edificio.js',sombra:[-34,8,92],luz:[-26,38,38],limites:[-128,26,-34,70],inicio:[4.2,20.5,.2,.09],
+import{PISTAS,RUTAS,CREDITOS}from'./casona-pistas.js';
+recorrido({id:'casona',nombre:'Casona de Santa Rosa',provincia:'guanacaste',modelo:'./casona-edificio.js',sombra:[-34,8,92],luz:[-26,38,38],limites:[-128,26,-45,70],inicio:[4.2,20.5,.2,.09],niveles:1,abierto:1,
 pregunta:'¿Qué recuerda una casa que se quemó?',
-intro:'Caminá por la Casona de Santa Rosa como se veía en 1999, dos años antes del incendio. Subí las gradas, cruzá el patio y llegá a los corrales.',
-nota:'Ilustración con la planta de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, medidas publicadas y fotos de 1999. El reparto de los cuartos, el sitio de la cocina y el de los corrales son aproximados.',
-entrar:'Entrar a la hacienda'
+intro:'Caminá por la hacienda de la batalla del 20 de marzo de 1856, dibujada como se veía antes del incendio de 2001. Subí al balcón, entrá a los cuartos y llegá a los corrales.',
+nota:'Ilustración. El reparto de los cuartos y los corrales son aproximados. Los muebles y paneles son una propuesta para enseñar.',
+entrar:'Entrar a la hacienda',
+final:'Terminaste. Volvé a la pregunta del inicio: ¿qué recuerda una casa que se quemó?',
+pistas:PISTAS,rutas:RUTAS,creditos:CREDITOS
 });
 </script>
 </body></html>
