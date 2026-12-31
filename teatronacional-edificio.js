@@ -121,8 +121,6 @@ for(const s of[-1,1])faldon(s>0?[[7,HC+.12,.2],[14.6,HC+.12,.2],[14.6,HC+1.1,-12
  for(const x of[-4.3,4.3]){palo([x,4.7,2.6],[x,3.95,2.6],.025,HI);esf(x,3.8,2.6,.17,0xf9f1dc)}}
 caja(-7.4,0,zc-.6,7.4,P,4.75,'mar');for(let i=0;i<3;i++)box(0,0,4.75+.18+i*.36,14.8+i*.3,P-.15*(i+1),.38,MB);piso(-7.4,7.4,-.7,4.75,P);rampa(-7.5,7.5,4.75,5.85,P,0);
 for(const s of[-1,1]){urna(s*7.0,P,4.0,0xd8d2c4,1.2);roca(s*7.0,P+1.15,4.0,.4,.45,.4,K.vo,3,2);red(s*7,4,.35)}
-// alfombra de lona hasta el portón
-{const r=1.75,g=new T.CylinderGeometry(r,r,8.6,18,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);put(at(g,0,2.75,8.95),0x2d2c2b,1);for(const z of[4.75,6.9,9.0,11.1,13.2])for(const s of[-1,1]){palo([s*r,0,z],[s*r,2.8,z],.035,0x8b8d8a);red(s*r,z,.06)}{const s=new T.Shape();s.absarc(0,0,r,0,Math.PI);s.closePath();ext(s,.03,0,2.75,13.24,0x2d2c2b)}letrero('lona',0,3.05,13.285,2.3,.62,(g,W,H)=>{g.fillStyle='#2d2c2b';g.fillRect(0,0,W,H);g.fillStyle='#efe7d3';g.font=`600 ${H*.36}px Georgia`;g.textAlign='center';g.textBaseline='middle';g.fillText('Teatro Nacional',W/2,H*.5)});for(const s of[-1,1])box(s*r,2.5,8.95,.04,.28,8.6,0x2d2c2b,0)}
 /* ================= COSTADOS Y ATRÁS ================= */
 caja(-14.5,0,-13,-14.45,HC,-.6,'are',0);
 const LARGO=72.7;

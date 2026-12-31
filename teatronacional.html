@@ -12,7 +12,7 @@
 import{recorrido}from'./recorrido.js';
 import{OBRAS}from'./teatronacional-obras.js';
 import{PISTAS,RUTAS,CREDITOS}from'./teatronacional-pistas.js';
-recorrido({id:'teatronacional',pistas:PISTAS,rutas:RUTAS,creditos:CREDITOS,obras:OBRAS,obrasFuente:'Datos: <a href="https://teatronacional.go.cr/Galeria/fichas/9/obra-artistica-del-teatro" target="_blank" rel="noopener">inventario de obra artística del Teatro Nacional de Costa Rica</a>, consultado el 30 de diciembre de 2026.',nombre:'Teatro Nacional de Costa Rica',provincia:'san-jose',modelo:'./teatronacional-edificio.js',niveles:1,dentro:(x,z,y)=>y<-1.5?2.1:Math.abs(x)<14&&z<-.6&&z>-52,sombra:[0,-14,64],luz:[-30,40,44],limites:[-44,43,-52,48],inicio:[-3.6,27,-.13,.17],
+recorrido({id:'teatronacional',pistas:PISTAS,rutas:RUTAS,creditos:CREDITOS,cierre:['#7a4a12','#f8ebd3'],obras:OBRAS,obrasFuente:'Datos: <a href="https://teatronacional.go.cr/Galeria/fichas/9/obra-artistica-del-teatro" target="_blank" rel="noopener">inventario de obra artística del Teatro Nacional de Costa Rica</a>, consultado el 30 de diciembre de 2026.',nombre:'Teatro Nacional de Costa Rica',provincia:'san-jose',modelo:'./teatronacional-edificio.js',niveles:1,dentro:(x,z,y)=>y<-1.5?2.1:Math.abs(x)<14&&z<-.6&&z>-52,sombra:[0,-14,64],luz:[-30,40,44],limites:[-44,43,-52,48],inicio:[-3.6,27,-.13,.17],
 pregunta:'¿Quién pagó el teatro más elegante del país?',
 intro:'Caminá por el Teatro Nacional, en San José. Hacé una ruta con pistas o mirá sus obras de arte, subí al foyer y al palco alto, parate en el escenario y bajá al sótano a ver el mecanismo que sube el piso.',
 nota:'Modelo ilustrado hecho con OpenStreetMap, fotos libres y el inventario de arte del Teatro. Los créditos completos están en «Rutas y pistas».',
