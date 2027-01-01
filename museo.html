@@ -12,9 +12,9 @@
 import{recorrido}from'./recorrido.js';
 recorrido({id:'museo',nombre:'Museo Nacional, antiguo Cuartel Bellavista',provincia:'san-jose',modelo:'./museo-edificio.js',sombra:[0,-14,92],limites:[-59.4,59.4,-79,60],inicio:[-1,34,0,0.12],
 pregunta:'¿Qué se hace con un cuartel cuando ya no hay ejército?',
-intro:'Caminá por el antiguo Cuartel Bellavista, hoy Museo Nacional de Costa Rica. Entrá por el jardín de mariposas, subí al patio y salí por atrás.',
-nota:'Ilustración con fotos de Mario Roberto Durán Ortiz (2019 y 2020), Antonio Solera (2010) y John Wolf (2009). El reparto de las alas, el patio y el jardín sigue el plano que publica el Museo Nacional; el largo y el ancho salen de OpenStreetMap. Las salas no se dibujaron por dentro y la plaza está simplificada.',
-entrar:'Entrar al cuartel'
+intro:'Caminá por el antiguo Cuartel Bellavista, hoy Museo Nacional de Costa Rica. Entrá por el jardín de mariposas, subí al patio, bajá a ver el muro de calicanto y el túnel, y salí por atrás.',
+nota:'Ilustración basada en las páginas de arquitectura del Museo Nacional de Costa Rica: las plantas del cuartel de los años treinta, la foto aérea y las fotos de muros, troneras, corredores y casas. También en fotos de Mario Roberto Durán Ortiz (2019 y 2020), Antonio Solera (2010) y John Wolf (2009). El largo y el ancho salen de OpenStreetMap. Son aproximados el lugar exacto del arco en el muro norte y el tramo de túnel, que en la realidad no está abierto al público. Las salas no se dibujaron por dentro, la placa resume el texto original y la plaza está simplificada.',
+entrar:'Entrar al cuartel',niveles:1,dentro:(x,z,y)=>y<5.6&&z<-35.6&&x>20&&x<36.5,luzDentro:2.7
 });
 </script>
 </body></html>
